@@ -8,7 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from to_prompt import build_prompt  # noqa: E402
+from to_prompt import already_said, build_prompt, is_sample_line
 from validate import validate_input, validate_profile  # noqa: E402
 
 EXAMPLE = ROOT / "examples" / "stubborn-professor"
@@ -76,14 +76,63 @@ class PromptTest(unittest.TestCase):
     def test_prompt_keeps_request_and_drops_bookkeeping(self):
         prompt = build_prompt(self.profile)
         self.assertIn(self.profile["subject"]["description"], prompt)
-        self.assertIn(self.profile["avatar"]["core"][0]["trait"], prompt)
+        self.assertIn(self.profile["avatar"]["do_not_portray"][0], prompt)
         self.assertNotIn("EV0", prompt)
+
+    def test_character_prompt_leaves_out_what_models_would_act_out(self):
+        prompt = build_prompt(self.profile)
+        self.assertIn("語尾は", prompt)
+        for heading in ("人物の核", "二面性", "場面ごとの反応の例"):
+            self.assertNotIn(f"# {heading}", prompt)
+        self.assertNotIn("例:", prompt)
+
+    def test_settings_beyond_the_request_are_kept(self):
+        profile = copy.deepcopy(self.profile)
+        profile["subject"]["description"] = "頑固な老教授"
+        profile["evidence"] = [
+            {"id": "EV01", "origin": "setting", "text": "頑固である。"},
+            {"id": "EV02", "origin": "setting", "text": "左足に古い傷がある。"},
+        ]
+        prompt = build_prompt(profile)
+        self.assertIn("左足に古い傷がある。", prompt)
+        self.assertNotIn("頑固である。", prompt)
+
+    def test_setting_that_adds_a_fact_is_not_a_repeat(self):
+        request = "左足に古い傷がある老教授"
+        self.assertTrue(already_said("左足に古い傷がある。", request))
+        self.assertFalse(already_said("左足に古い傷がある。傷のせいで走れない。", request))
+
+    def test_quoted_speech_trait_is_not_a_sample(self):
+        self.assertFalse(is_sample_line("語尾は「〜でございますわよ」。"))
+        self.assertTrue(is_sample_line("例:「おはよう」"))
+        self.assertTrue(is_sample_line("「本日はどうなさいましたの」"))
+
+    def test_request_only_keeps_request_and_settings(self):
+        prompt = build_prompt(self.profile, request_only=True)
+        self.assertIn(self.profile["subject"]["description"], prompt)
+        self.assertIn("# 決まっていること", prompt)
+        self.assertNotIn("# 話し方", prompt)
+        self.assertNotIn("# こう演じない", prompt)
+
+    def test_request_only_has_no_effect_without_a_request(self):
+        profile = copy.deepcopy(self.profile)
+        profile["subject"]["kind"] = "self"
+        self.assertEqual(build_prompt(profile), build_prompt(profile, request_only=True))
+
+    def test_self_profile_keeps_traits_and_hides_description(self):
+        profile = copy.deepcopy(self.profile)
+        profile["subject"]["kind"] = "self"
+        prompt = build_prompt(profile)
+        self.assertNotIn(profile["subject"]["description"], prompt)
+        self.assertIn(profile["avatar"]["core"][0]["trait"], prompt)
+        self.assertIn(profile["avatar"]["behaviors"][0]["behavior"], prompt)
+        self.assertIn("わからない", prompt)
 
     def test_older_profile_without_core_still_works(self):
         profile = copy.deepcopy(self.profile)
         del profile["avatar"]["core"]
         del profile["avatar"]["tensions"]
-        self.assertIn("場面ごとの反応の例", build_prompt(profile))
+        self.assertIn(profile["subject"]["description"], build_prompt(profile))
 
 
 if __name__ == "__main__":
