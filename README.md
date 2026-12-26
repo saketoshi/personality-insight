@@ -69,4 +69,4 @@ MIT for the original skill and documentation. IPIP items are public domain; exte
 
 Synthetic test cases are in [evals](evals/).
 
-Version: 0.4.0 (experimental). Contributions and reproducibility reports are welcome; please use synthetic or de-identified data.
+Version: 0.4.1 (experimental). Contributions and reproducibility reports are welcome; please use synthetic or de-identified data.
