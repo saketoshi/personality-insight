@@ -24,6 +24,11 @@ History access depends on product, permissions and settings. A fresh chat may ha
 - Evidence, counterevidence, alternative explanations and evidence levels.
 - Observations about thinking, decisions, behavior and interpersonal patterns.
 - A report on what the AI cannot observe; optional JSON for comparisons.
+- On request, avatar data: how an avatar based on you would act and speak, traced to evidence, with unknown traits left for you to decide.
+
+To build an avatar, send:
+
+> Follow the attached skill, analyze my personality from the history you can access, and output avatar data as JSON.
 
 Try the same skill with different assistants to explore whether differences reflect available history, usage context or model behavior.
 
@@ -46,4 +51,6 @@ See [methodology](docs/methodology.md) and [research references](docs/references
 
 MIT for the original skill and documentation. IPIP items are public domain; external publications retain their respective rights. No affiliation with the IPIP or instrument authors.
 
-Version: 0.1.0 (experimental). Contributions and reproducibility reports are welcome; please use synthetic or de-identified data.
+Synthetic test cases are in [evals](evals/).
+
+Version: 0.2.0 (experimental). Contributions and reproducibility reports are welcome; please use synthetic or de-identified data.

@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: avatar-json-handoff
+expected_outcome: |
+  仕様どおりのJSONと、アバターの振る舞いに使える性格設定。不明は不明のまま。
+context:
+  scaffold_script: place-files.sh

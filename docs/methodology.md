@@ -1,4 +1,4 @@
-# Methodology — v0.1.0
+# Methodology — v0.2.0
 
 ## Two distinct methods
 
@@ -19,6 +19,7 @@ The skill borrows the facet taxonomy, not the instrument's validity or normative
 4. Apply the provisional tendency and evidence-level rules in [SKILL.md](../SKILL.md).
 5. Aggregate only domains with at least four assessable facets. Preserve unknowns.
 6. Report actual source coverage and limitations.
+7. On request, derive avatar behaviors from the rated evidence. This is a design aid, not a further measurement; unknown facets are returned to the user as questions.
 
 Evidence levels are heuristic, not calibrated probabilities. Low evidence restricts the strength of the conclusion. Missing data, job demands, AI prompting style and conversational topic frequency must not be treated as direct indicators of personality.
 
