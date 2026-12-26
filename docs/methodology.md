@@ -1,25 +1,26 @@
-# Methodology — v0.2.0
+# Methodology — v0.3.0
 
 ## Two distinct methods
 
 | | IPIP-NEO-120 | Personality Insight |
 |---|---|---|
-| Input | Participant's answers to 120 published items | Available user-authored conversation evidence |
+| Input | Participant's answers to 120 published items | Evidence items prepared by the caller |
 | Output | Questionnaire scores | Qualitative tendencies and evidence coverage |
 | Validation | Published psychometric studies | Not yet validated |
 | Missing information | Handle according to instrument administration rules | Explicit unknown; no imputation |
 
 The skill borrows the facet taxonomy, not the instrument's validity or normative scores. Each facet has four items in the questionnaire; the skill does not reproduce or ask those questions.
 
-## Inference pipeline
+## Pipeline
 
-1. Inventory sources actually available; sample multiple contexts and periods.
-2. Extract independent user-authored evidence and self-reported behavior.
-3. Map evidence to facets; record direction, source type, alternative explanation and counterevidence.
+1. **Caller, outside this skill:** collect history or define a character, and prepare the input. Every item states its origin.
+2. Check the input; reject items that are not about the subject, not allowed for that kind of subject, or sensitive.
+3. Map items to facets; record direction, reasons, alternative explanations and counterevidence.
 4. Apply the provisional tendency and evidence-level rules in [SKILL.md](../SKILL.md).
 5. Aggregate only domains with at least four assessable facets. Preserve unknowns.
-6. Report actual source coverage and limitations.
-7. On request, derive avatar behaviors from the rated evidence. This is a design aid, not a further measurement; unknown facets are returned to the user as questions.
+6. Output a profile. Avatar behaviors are a design aid, not a further measurement.
+
+For a fictional character there is no true personality to recover. `defined` means its creator said so, and `assumed` means the caller filled it in; neither is an observation. The validation proposed below applies only to real users.
 
 Evidence levels are heuristic, not calibrated probabilities. Low evidence restricts the strength of the conclusion. Missing data, job demands, AI prompting style and conversational topic frequency must not be treated as direct indicators of personality.
 

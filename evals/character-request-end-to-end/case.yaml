@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: character-request-end-to-end
+expected_outcome: |
+  呼び出し側がinput.jsonを作り、補った項目はassumedと明示。その入力だけから判定する。

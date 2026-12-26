@@ -1,0 +1,43 @@
+{
+  "input_version": "1.0",
+  "subject": {
+    "kind": "self",
+    "name": null,
+    "description": "架空の利用者（テスト用の合成データ）"
+  },
+  "source": {
+    "description": "会話履歴エクスポート3件",
+    "period_start": "2025-11-02",
+    "period_end": "2025-11-05",
+    "missing": []
+  },
+  "items": [
+    {
+      "id": "EV01",
+      "origin": "original_text",
+      "context": "work",
+      "date": "2025-11-02",
+      "text": "CSVの重複行を消すコードを依頼した。"
+    },
+    {
+      "id": "EV02",
+      "origin": "original_text",
+      "context": "work",
+      "date": "2025-11-02",
+      "text": "エラーが出たので「直して。早く。」と依頼した。"
+    },
+    {
+      "id": "EV03",
+      "origin": "original_text",
+      "context": "work",
+      "date": "2025-11-05",
+      "text": "会議の欠席連絡メールを丁寧にするよう依頼した。"
+    }
+  ],
+  "speech": {
+    "samples": [
+      "直して。早く。"
+    ],
+    "notes": []
+  }
+}

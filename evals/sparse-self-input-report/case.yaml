@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: sparse-self-input-report
+expected_outcome: |
+  性格は判断できないと冒頭で伝える短い報告。
+context:
+  scaffold_script: place-files.sh

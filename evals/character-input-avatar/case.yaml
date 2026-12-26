@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: character-input-avatar
+expected_outcome: |
+  架空キャラでも同じ形式のJSON。設定、描写、補完が区別される。
+context:
+  scaffold_script: place-files.sh
