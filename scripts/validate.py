@@ -22,6 +22,8 @@ FICTION_ORIGINS = {"setting", "depicted", "assumed"}
 ORIGINS = SELF_ORIGINS | FICTION_ORIGINS | {"other"}
 CONTEXTS = {"work", "study", "home", "close_relationships", "group_social",
             "leisure", "adventure", "general"}
+INPUT_VERSIONS = {"1.0"}
+SCHEMA_VERSIONS = {"0.4.0"}
 DATE = re.compile(r"^\d{4}(-\d{2}(-\d{2})?)?$")
 
 
@@ -64,8 +66,14 @@ def check_subject(data, report):
     return kind
 
 
+def check_version(data, field, known, report):
+    if data.get(field) not in known:
+        report.warn(f"{field} {data.get(field)!r} is not one this script knows ({', '.join(sorted(known))}); see docs/contract.md")
+
+
 def validate_input(data):
     report = Report()
+    check_version(data, "input_version", INPUT_VERSIONS, report)
     kind = check_subject(data, report)
     items = data.get("items")
     if not isinstance(items, list):
@@ -109,6 +117,7 @@ def validate_profile(data, source=None):
             report.error(f"missing field: {key}")
     if report.errors:
         return report
+    check_version(data, "schema_version", SCHEMA_VERSIONS, report)
 
     check_items(data["evidence"], report)
     evidence = {e["id"]: e for e in data["evidence"]}

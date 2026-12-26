@@ -1,0 +1,115 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/saketoshi/personality-insight/main/schemas/self-report-0.1-experimental.schema.json",
+  "title": "Self-report used for comparison, experimental",
+  "description": "Never part of the input: a judge that sees the answers cannot be compared with them.",
+  "type": "object",
+  "required": [
+    "self_report_version",
+    "instrument",
+    "synthetic",
+    "subject_ref",
+    "scale",
+    "facets"
+  ],
+  "properties": {
+    "self_report_version": {
+      "const": "0.1-experimental"
+    },
+    "instrument": {
+      "type": "string"
+    },
+    "synthetic": {
+      "type": "boolean"
+    },
+    "subject_ref": {
+      "type": "string"
+    },
+    "completed": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "scale": {
+      "type": "object",
+      "required": [
+        "min",
+        "max",
+        "direction"
+      ],
+      "properties": {
+        "min": {
+          "type": "number"
+        },
+        "max": {
+          "type": "number"
+        },
+        "direction": {
+          "type": "string"
+        }
+      }
+    },
+    "facets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "items",
+          "answered",
+          "mean"
+        ],
+        "properties": {
+          "id": {
+            "enum": [
+              "N1",
+              "N2",
+              "N3",
+              "N4",
+              "N5",
+              "N6",
+              "E1",
+              "E2",
+              "E3",
+              "E4",
+              "E5",
+              "E6",
+              "O1",
+              "O2",
+              "O3",
+              "O4",
+              "O5",
+              "O6",
+              "A1",
+              "A2",
+              "A3",
+              "A4",
+              "A5",
+              "A6",
+              "C1",
+              "C2",
+              "C3",
+              "C4",
+              "C5",
+              "C6"
+            ]
+          },
+          "items": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "answered": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "mean": {
+            "type": "number"
+          }
+        }
+      },
+      "minItems": 1,
+      "maxItems": 30
+    }
+  }
+}

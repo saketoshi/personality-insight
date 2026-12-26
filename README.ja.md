@@ -4,7 +4,7 @@
 
 性格についての証拠を決まった形式で受け取り、IPIP-NEO-120の5因子・30下位特性に沿って判断し、根拠つきの性格プロフィールを出力するAgent Skillです。本人の性格にも、架空のキャラクターの性格にも使えます。正式な質問票を実施するものではありません。
 
-[English](README.md) · [SKILL本体](SKILL.md) · [分析方法](docs/methodology.md) · [参考文献](docs/references.md)
+[English](README.md) · [SKILL本体](SKILL.md) · [分析方法](docs/methodology.md) · [データ形式の約束](docs/contract.md) · [参考文献](docs/references.md)
 
 ## 役割の分担
 

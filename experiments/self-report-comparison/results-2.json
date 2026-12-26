@@ -1,0 +1,50 @@
+{
+ "base_opus": {
+  "directional_ratings": 161,
+  "found": 103,
+  "precision": 0.64,
+  "self_report_middle": 39,
+  "opposite_skill_higher": 14,
+  "opposite_skill_lower": 5,
+  "mixed": 7,
+  "unknown": 64,
+  "self_report_directional": 167,
+  "facets": 232
+ },
+ "strict_opus": {
+  "directional_ratings": 135,
+  "found": 91,
+  "precision": 0.674,
+  "self_report_middle": 31,
+  "opposite_skill_higher": 10,
+  "opposite_skill_lower": 3,
+  "mixed": 4,
+  "unknown": 93,
+  "self_report_directional": 167,
+  "facets": 232
+ },
+ "base_sonnet": {
+  "directional_ratings": 110,
+  "found": 77,
+  "precision": 0.7,
+  "self_report_middle": 27,
+  "opposite_skill_higher": 4,
+  "opposite_skill_lower": 2,
+  "mixed": 3,
+  "unknown": 119,
+  "self_report_directional": 167,
+  "facets": 232
+ },
+ "strict_sonnet": {
+  "directional_ratings": 83,
+  "found": 62,
+  "precision": 0.747,
+  "self_report_middle": 17,
+  "opposite_skill_higher": 3,
+  "opposite_skill_lower": 1,
+  "mixed": 2,
+  "unknown": 147,
+  "self_report_directional": 167,
+  "facets": 232
+ }
+}
