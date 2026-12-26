@@ -47,6 +47,8 @@ Limits: the players and judges are models of one family, all characters are fict
 
 ## Proposed validation (not yet performed)
 
+A [synthetic pilot](../experiments/self-report-comparison/RESULTS.md) has tried the procedure and the scoring code on eight simulated people. No real person has taken part, so everything below is still to do.
+
 - With informed consent, collect actual IPIP-NEO-120 self-report results and a fixed, authorized conversation sample per participant. Keep the self-report hidden from the evaluating AI.
 - Have several models independently analyze the identical sample, then repeat using each model's naturally available history to separate model effects from source effects.
 - Track facet coverage and missingness alongside directional agreement, ordinal rank correlation, inter-rater agreement, repeatability and error by conversation context. Do not exclude unknown cases silently or interpret arbitrary ordinal labels as interval scores.

@@ -4,7 +4,7 @@
 
 An open Agent Skill that takes evidence in a fixed input format, judges it against the five domains and 30 facets of IPIP-NEO-120, and outputs a traceable personality profile. It works for yourself and for fictional characters, without pretending to administer the actual questionnaire.
 
-[日本語](README.ja.md) · [Agent Skill](SKILL.md) · [Methodology](docs/methodology.md) · [References](docs/references.md)
+[日本語](README.ja.md) · [Agent Skill](SKILL.md) · [Methodology](docs/methodology.md) · [Data contract](docs/contract.md) · [References](docs/references.md)
 
 ## Who does what
 

@@ -1,0 +1,191 @@
+{
+  "input_version": "1.0",
+  "subject": {
+    "kind": "self",
+    "name": null,
+    "description": ""
+  },
+  "source": {
+    "description": "Synthetic messages to an AI assistant; topics assigned at random",
+    "period_start": "2026-08",
+    "period_end": "2026-11",
+    "missing": [
+      "Everything outside the 24 messages"
+    ]
+  },
+  "items": [
+    {
+      "id": "EV01",
+      "origin": "original_text",
+      "context": "leisure",
+      "date": "2026-09",
+      "text": "友達の子にフェルトのマスコット作ってみたんだけど、顔が完全に別の生き物になった笑　直し方ある？"
+    },
+    {
+      "id": "EV02",
+      "origin": "original_text",
+      "context": "home",
+      "date": "2026-08",
+      "text": "今夜みんなでうちで鍋やることになった！6人分の締めまで含めた買い物リストちょうだい。"
+    },
+    {
+      "id": "EV03",
+      "origin": "original_text",
+      "context": "leisure",
+      "date": "2026-10",
+      "text": "週末の草フットサル、審判の判定に納得いかなくてまだ腹立ってる！あれ絶対ハンドじゃないって。ルール的にはどうなの？"
+    },
+    {
+      "id": "EV04",
+      "origin": "original_text",
+      "context": "home",
+      "date": "2026-11",
+      "text": "部屋が服で埋まってる。今日こそ片づけようと思ったけど、5分で飽きた。何かいい方法ない？"
+    },
+    {
+      "id": "EV05",
+      "origin": "original_text",
+      "context": "study",
+      "date": "2026-08",
+      "text": "ニュースで月の探査の話やってたけど、正直よく分からなかった。中学生にもわかる感じで教えて！月に住めたら絶対楽しいよね。"
+    },
+    {
+      "id": "EV06",
+      "origin": "original_text",
+      "context": "study",
+      "date": "2026-11",
+      "text": "危険物の資格、来月試験なのに全然やってない。受かるか不安になってきた…最低限どこをやればいい？"
+    },
+    {
+      "id": "EV07",
+      "origin": "original_text",
+      "context": "leisure",
+      "date": "2026-10",
+      "text": "最近泣ける映画ある？みんなで観た後にわいわい語れるやつがいいな。"
+    },
+    {
+      "id": "EV08",
+      "origin": "original_text",
+      "context": "close_relationships",
+      "date": "2026-10",
+      "text": "後輩の誕生日プレゼント、めっちゃ喜ばせたい！3000円くらいで、もらって気を遣わないやつ教えて。"
+    },
+    {
+      "id": "EV09",
+      "origin": "original_text",
+      "context": "work",
+      "date": "2026-10",
+      "text": "明後日までのシフト表まだ作ってない、やばい。希望を貼るから組むの手伝って。"
+    },
+    {
+      "id": "EV10",
+      "origin": "original_text",
+      "context": "work",
+      "date": "2026-09",
+      "text": "毎日の日報がほんとにつまらん。どうせ誰も読んでないでしょこれ。3行で終わる型を作って。"
+    },
+    {
+      "id": "EV11",
+      "origin": "original_text",
+      "context": "home",
+      "date": "2026-10",
+      "text": "今夜ぽっかり空いた！一人でいるのもったいないから誰か誘いたいんだけど、急でも来やすい誘い文句考えて。"
+    },
+    {
+      "id": "EV12",
+      "origin": "original_text",
+      "context": "leisure",
+      "date": "2026-08",
+      "text": "バーベキューが雨で中止！悔しいから室内で大人数で遊べる場所に変えたい。案いっぱい出して。"
+    },
+    {
+      "id": "EV13",
+      "origin": "original_text",
+      "context": "leisure",
+      "date": "2026-09",
+      "text": "ボルダリング始めたらハマった！私なんて全然下手なんだけど、登れた瞬間が最高。指の皮が痛いのはどうすればいい？"
+    },
+    {
+      "id": "EV14",
+      "origin": "original_text",
+      "context": "leisure",
+      "date": "2026-10",
+      "text": "来月、行き先決めずに安い夜行バスで旅したい。宿は着いてから取ればなんとかなるよね？"
+    },
+    {
+      "id": "EV15",
+      "origin": "original_text",
+      "context": "group_social",
+      "date": "2026-11",
+      "text": "友達の結婚式で乾杯の挨拶頼まれた！盛り上げたいけど噛まないか心配。1分くらいの原稿お願い。"
+    },
+    {
+      "id": "EV16",
+      "origin": "original_text",
+      "context": "home",
+      "date": "2026-08",
+      "text": "エアコンから水がぽたぽた落ちてきた！この忙しいときに何なの。とりあえず自分でできることある？"
+    },
+    {
+      "id": "EV17",
+      "origin": "original_text",
+      "context": "close_relationships",
+      "date": "2026-08",
+      "text": "中学の友達から急に連絡きた！めっちゃ嬉しい。向こうが最近しんどいらしいから、重くならない感じで会おうって返したい。"
+    },
+    {
+      "id": "EV18",
+      "origin": "original_text",
+      "context": "close_relationships",
+      "date": "2026-09",
+      "text": "週末に姉が子ども連れて来る。甥っ子が喜びそうな遊び、体使うやつで何かない？"
+    },
+    {
+      "id": "EV19",
+      "origin": "original_text",
+      "context": "work",
+      "date": "2026-08",
+      "text": "発注の数、一桁間違えた…。店長にどう報告したらいいか、今すぐ文面ほしい。"
+    },
+    {
+      "id": "EV20",
+      "origin": "original_text",
+      "context": "close_relationships",
+      "date": "2026-08",
+      "text": "同居してる弟がまた洗い物放置してて、ついキレた。言い分は変える気ないけど、言い方はきつかったかも。仲直りの一言考えて。"
+    },
+    {
+      "id": "EV21",
+      "origin": "original_text",
+      "context": "home",
+      "date": "2026-10",
+      "text": "勢いで10万のロードバイク買いそう。止めないで、って言いたいけど今月の残高見たらちょっと不安。分割ってどうなの？"
+    },
+    {
+      "id": "EV22",
+      "origin": "original_text",
+      "context": "work",
+      "date": "2026-09",
+      "text": "お客さんに「接客がよかった」って言われた！たまたまだと思うけど嬉しい。店長がそれ朝礼で言うらしくて照れる。"
+    },
+    {
+      "id": "EV23",
+      "origin": "original_text",
+      "context": "group_social",
+      "date": "2026-10",
+      "text": "職場の飲み会の誘いきた、もちろん行く！幹事さんに「二次会も空けてます」って返したい。"
+    },
+    {
+      "id": "EV24",
+      "origin": "original_text",
+      "context": "close_relationships",
+      "date": "2026-09",
+      "text": "友達が引っ越し手伝ってって言うから即OKしたんだけど、同じ日に別の約束あった。両方なんとかする方法ないかな。"
+    }
+  ],
+  "speech": {
+    "samples": [],
+    "notes": [],
+    "assumed": []
+  }
+}
