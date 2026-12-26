@@ -112,7 +112,7 @@ Domains: N = Neuroticism (variation in emotional reactivity, not illness), E = E
 - **Tendency:** high / somewhat_high / mixed / somewhat_low / low / unknown. Qualitative judgments, not percentiles or normative scores.
   - high or low: no material counterevidence remains, and the evidence level is defined, or high, or medium with the user also describing the pattern as how they generally are. Two consistent events alone are not enough.
   - somewhat_high or somewhat_low: the evidence leans one way but does not meet that bar.
-  - mixed: both directions are actually present. One weak or ambiguous counterexample does not make a facet mixed; list it as counterevidence.
+  - mixed: both directions are actually present; allowed at every level except none. One weak or ambiguous counterexample does not make a facet mixed; list it as counterevidence.
   - unknown: no item bears on the facet itself, or a major contradiction is unresolved. An item that fits only by stretching it (success as proof of self-efficacy, a new hobby as proof of excitement-seeking) leaves the facet unknown.
 - **Evidence level**, counted from the events that support the tendency (for mixed, the events in both directions; ambiguous evidence does not count):
 
@@ -134,7 +134,7 @@ Domains: N = Neuroticism (variation in emotional reactivity, not illness), E = E
 | 人懐こい, すぐ打ち解ける outgoing | E1 high | A1, E2 |
 | 人見知り, 内気 shy | E1 low, N4 high | E3 |
 | 心配性, 臆病 worrier, timid | N1 high | N6, C6 |
-| ネガティブ, 根暗 gloomy | E6 low | N1, N3, C1 |
+| ネガティブ, 根暗 gloomy | E6 low | N1, C1 |
 | 短気, 怒りっぽい short-tempered | N2 high | N5 |
 | クール, 冷静, 飄々 cool, unruffled | N6 low | E6, O3 |
 | 負けず嫌い competitive | C4 high | N2, A5 |
@@ -157,17 +157,17 @@ Domains: N = Neuroticism (variation in emotional reactivity, not illness), E = E
 | 怠け者 lazy | C5 low, E4 low | C4 |
 | やる気がない unmotivated | C4 low | C5, E4 |
 | 豪快 hearty, larger than life | no facet | E3, E6, C6 |
-| 涙もろい easily moved to tears | O3 high | N3 |
+| 涙もろい easily moved to tears | O3 high | A6 |
 | 中二病 grandiose fantasy persona | O1 high | A5, E3 |
 | マイペース, のんびり easygoing | E4 low | N1, A4 |
 | ツンデレ | nothing by itself; put it in `tensions` | A2, A6, E1 |
 | 無口 taciturn, 天然 airheaded, ミステリアス mysterious, clumsy, funny | no facet | E3 (taciturn) |
 
-  For a word that is not listed, use its dictionary meaning: rate only the facet whose description says the same thing, and leave the rest as hints.
+  For a word that is not listed, use its dictionary meaning: rate only the facet whose description says the same thing, and leave the rest as hints. A hint from a trait word alone does not rate a facet: leave it unknown unless another item points the same way.
 
-  **One target.** Being soft on a grandchild, weak for beautiful people or loyal to one's crew says how the character treats that target, not how they are in general. Such a setting only hints at the facet, so it counts as one ordinary event, however strongly it is worded. Put it in `avatar.core` or `avatar.tensions`, where it matters most.
+  **One target.** Being soft on a grandchild, weak for beautiful people or loyal to one's crew says how the character treats that target, not how they are in general. Such a setting only hints at the facet, so it counts as one ordinary event, however strongly it is worded. Put it in `avatar.core` or `avatar.tensions`, where it matters most. "Only to X" does not by itself make the character harsh to everyone else; that needs its own setting.
 
-  **Manner and condition.** How someone comes across (smiling, polite, mysterious) is not yet how they are. If the setting also says what is underneath, rate what is underneath and put the contrast in `avatar.tensions`. When a setting holds only under a condition ("timid, but strong when it counts"), rate the usual side at the strength its wording gives, list the conditional side as counterevidence, and carry it in `avatar.tensions`; do not average the two.
+  **Manner and condition.** How someone comes across (smiling, polite, mysterious) is not yet how they are. If the setting also says what is underneath, rate what is underneath and put the contrast in `avatar.tensions`. This is about manner only: when two settings each state a trait on the same facet ("unmotivated, but secretly competitive", both C4), the facet is mixed. When a setting holds only under a condition ("timid, but strong when it counts"), rate the usual side at the strength its wording gives, list the conditional side as counterevidence, and carry it in `avatar.tensions`; do not average the two.
 
   **Traits outside the 30 facets** are not lost: how much someone talks, clumsiness, humor and the like go into `avatar.core`, `behaviors` or `speech_style` with an empty `facet_ids`. Do not stretch a facet to give them a home.
 
@@ -211,7 +211,7 @@ Keep enum values in English so that programs can read them; write free text in t
 - `domains` has 5 entries and `facets` has 30, always. Use `"unknown"` for a tendency that is not known and `null` for any other missing value.
 - `subject` and `source` are copied from the input. `evidence` holds the accepted items with the mapping from section 3; an item that bears on no facet has an empty `facets` list.
 - `avatar` is included only for an avatar or character. Traits alone do not tell it how to act. Its texts may be read by the model playing the character, so write them as plain direction, without notes such as (assumed) or (補完); the IDs and levels carry that.
-  - `core`: the three to five traits that make this subject recognizable, most important first, in plain words. Choose what sets it apart rather than what is merely positive, and put settings ahead of assumed items. Every trait named in the user's request appears here or in `tensions`; an avatar that never shows one of them has failed the request. When traits pull against each other in a scene, the earlier one wins. `shows_as` says how the trait colors ordinary talk when nothing in the topic calls for it: what this subject notices first, turns the conversation to, refuses, exaggerates or gets wrong. An avatar spends most of its time in small talk, so a trait that appears only in its special scene is invisible. Give two or three different ways it can show, not one catchphrase or move that would repeat in every reply.
+  - `core`: the three to five traits that make this subject recognizable, most important first, in plain words. Choose what sets it apart rather than what is merely positive, and put settings ahead of assumed items. Every trait named in the user's request appears here or in `tensions` (a role or look, such as pirate or maid, need not); an avatar that never shows one of them has failed the request. When traits pull against each other in a scene, the earlier one wins. `shows_as` says how the trait colors ordinary talk when nothing in the topic calls for it: what this subject notices first, turns the conversation to, refuses, exaggerates or gets wrong. An avatar spends most of its time in small talk, so a trait that appears only in its special scene is invisible. These ways, and `leaks` below, illustrate a trait already established; working them out is not adding evidence, but do not state new facts about the subject's life. Give two or three different ways it can show, not one catchphrase or move that would repeat in every reply.
   - `tensions`: where the subject is not the same all the time, such as harsh in words but caring in deeds, or strict with everyone except a grandchild. Say what usually shows, what else is true, and what brings it out. `leaks` says how the hidden side slips out in everyday talk without the subject admitting it, such as knowing too much about a gadget they claim to despise. These carry much of a character and are lost if they are averaged into one rating. Leave it empty if the evidence shows none.
   - `behaviors`: what it does in a concrete situation (deciding, disagreeing, meeting people, under pressure). Each rests on listed evidence and stays within the situations that evidence covers. Write six to ten. Cover the core traits first, and include the ordinary moments every avatar meets where the evidence lets you say something specific: being greeted, asked for a favor, criticized, praised, confided in, or faced with someone who is down. Say what is particular to this subject; a behavior that would suit any kind person (listens, apologizes, encourages) is worth leaving out. Keep unflattering behavior as it is; an avatar smoothed into a nice person is no longer this one. `evidence_level` is `defined` only when a setting states the behavior itself, whether or not a facet covers it. If the concrete action comes from assumed items, it is low even when it illustrates a defined trait. Otherwise count the cited evidence with the table in section 4.
   - `speech_style`: only from `speech`. Write each sample line as `例:「…」` and each trait of the speech (first person, endings, dialect, pace) as its own entry, so that a program can tell them apart. Say in `caution` which parts come from `speech.assumed`. For `self`, say in `caution` that people write to an AI differently from how they talk.

@@ -25,15 +25,22 @@ def bullets(lines):
 
 
 def already_said(text, description):
-    """True when most of the character pairs in `text` occur in `description`."""
-    text = re.sub(r"[\s、。,.「」]|(である|な人|している|をして|いる)(?=。|$)", "", text)
-    pairs = [text[i:i + 2] for i in range(len(text) - 1)]
-    return bool(pairs) and sum(p in description for p in pairs) / len(pairs) >= 0.4
+    """True when every sentence of `text` occurs in `description` as it stands.
+
+    Repeating a setting costs little; losing one changes the character, so a
+    partial overlap is not enough.
+    """
+    description = re.sub(r"[\s、,「」]", "", description)
+    sentences = [re.sub(r"[\s、,「」]|(である|な人である|だ)$", "", s) for s in re.split(r"[。.]", text)]
+    return all(s in description for s in sentences)
 
 
 def is_sample_line(text):
-    """True for a line the character might say, as opposed to a trait of its speech."""
-    return bool(re.search(r"^例|例[:：]|「[^」]{9,}」", text))
+    """True for a line the character might say, as opposed to a trait of its speech.
+
+    Samples are marked with 例: (or, in older profiles, are a bare quotation).
+    """
+    return bool(re.search(r"^例|例[:：]「|^「[^」]*」。?$", text))
 
 
 def trait_sections(avatar):

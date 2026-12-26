@@ -8,7 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from to_prompt import build_prompt  # noqa: E402
+from to_prompt import already_said, build_prompt, is_sample_line
 from validate import validate_input, validate_profile  # noqa: E402
 
 EXAMPLE = ROOT / "examples" / "stubborn-professor"
@@ -96,6 +96,16 @@ class PromptTest(unittest.TestCase):
         prompt = build_prompt(profile)
         self.assertIn("左足に古い傷がある。", prompt)
         self.assertNotIn("頑固である。", prompt)
+
+    def test_setting_that_adds_a_fact_is_not_a_repeat(self):
+        request = "左足に古い傷がある老教授"
+        self.assertTrue(already_said("左足に古い傷がある。", request))
+        self.assertFalse(already_said("左足に古い傷がある。傷のせいで走れない。", request))
+
+    def test_quoted_speech_trait_is_not_a_sample(self):
+        self.assertFalse(is_sample_line("語尾は「〜でございますわよ」。"))
+        self.assertTrue(is_sample_line("例:「おはよう」"))
+        self.assertTrue(is_sample_line("「本日はどうなさいましたの」"))
 
     def test_request_only_keeps_request_and_settings(self):
         prompt = build_prompt(self.profile, request_only=True)
