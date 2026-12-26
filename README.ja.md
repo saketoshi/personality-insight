@@ -34,7 +34,7 @@ AIが参照できる履歴は製品や設定によって異なります。外部
 Python 3だけで動きます。
 
 - `python3 scripts/validate.py profile.json --input input.json`: 出力がSKILLの規則に合うかを検査します。入力だけの検査もできます。
-- `python3 scripts/to_prompt.py profile.json`: アバター用データを、会話AIにそのまま渡せる日本語の指示文に変えます。
+- `python3 scripts/to_prompt.py profile.json`: アバター用データを、会話AIにそのまま渡せる日本語の指示文に変えます。キャラクターの場合に入るのは、依頼文、決まっている設定、話し方、避けることです。1回の会話だけで使うなら`--request-only`で依頼文と設定だけにできます。特徴の一覧を入れない理由は[検証結果](docs/methodology.md#avatar-check-small-synthetic)にあります。
 
 入力、出力、指示文の見本は [examples](examples/stubborn-professor/) にあります。
 
@@ -65,4 +65,4 @@ IPIP-NEO-120の正式な120問の自己回答式検査ではなく、入力さ�
 
 テスト用の合成データは [evals](evals/) にあります。
 
-v0.4.1（実験版）。検証報告・改善提案を歓迎します。個人の会話履歴は公開せず、合成データ等を利用してください。
+v0.4.2（実験版）。検証報告・改善提案を歓迎します。個人の会話履歴は公開せず、合成データ等を利用してください。

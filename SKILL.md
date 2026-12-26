@@ -3,7 +3,7 @@ name: personality-insight
 description: Judge a personality profile (five domains and 30 facets of IPIP-NEO-120) from evidence items supplied in a fixed input format, and output it as JSON, avatar settings or a report. Works for the user themselves and for fictional characters. Use for avatar or character personality (性格設定), self-reflection or Big Five analysis. Does not collect history or research characters; the calling AI prepares the input. Not a clinical assessment or standardized test.
 license: MIT
 metadata:
-  version: "0.4.1"
+  version: "0.4.2"
   language: en
 ---
 
@@ -58,7 +58,9 @@ It uses Johnson's (2014) IPIP-NEO-120 taxonomy, not its questionnaire scoring. T
 
 If only part of an item is usable, keep the item with its text unchanged, state in `reason` which part counts, and do not list it in `rejected`. One exception to unchanged text: remove sensitive content or another person's private details.
 
-Do not add items of your own. If too little is left, the answer is unknown, and the caller can supply more and run it again. If there is no input at all, prepare one in this format from what the user gave you, then continue.
+For a character whose setting is only a line or two, the caller should add about eight `assumed` items (what the character does in ordinary situations: greeted, asked for a favor, criticized, praised, confided in, idle) and three to five `speech.assumed` samples. More than that lets guesses outweigh the setting. For "like X", the character is a new one: X's known behavior comes in as `assumed`; use `depicted` only when the character is X.
+
+Do not add items of your own while judging. If too little is left, the answer is unknown, and the caller can supply more and run it again. If there is no input at all, prepare one in this format from what the user gave you, then continue.
 
 ## 2. Facet dictionary
 These are original observational descriptions, not questionnaire items. The published item keys are at https://ipip.ori.org/30FacetNEO-PI-RItems.htm. High and low are not good and bad. The Japanese labels are working translations, given so that repeated runs use the same words; they are not official.
@@ -124,7 +126,7 @@ Domains: N = Neuroticism (variation in emotional reactivity, not illness), E = E
 
   `general` adds no context to the count. `assumed` items never raise a level above low.
 
-  A setting states a trait when it says how the character generally is or always acts and that is the ordinary meaning of the facet. A setting that describes one occasion or a role, or that could be explained in several ways, only hints and counts as an ordinary event. Everyday trait words map as follows, so that the same word gives the same result each time; judge words not listed by the nearest entry.
+  A setting states a trait when it says how the character generally is or always acts and that is the ordinary meaning of the facet. A setting that describes one occasion or a role, or that could be explained in several ways, only hints and counts as an ordinary event. Everyday trait words map as follows, so that the same word gives the same result each time; words not listed are covered under the table.
 
 | Word | States | May also hint at |
 |---|---|---|
@@ -134,12 +136,12 @@ Domains: N = Neuroticism (variation in emotional reactivity, not illness), E = E
 | 心配性, 臆病 worrier, timid | N1 high | N6, C6 |
 | ネガティブ, 根暗 gloomy | E6 low | N1, N3, C1 |
 | 短気, 怒りっぽい short-tempered | N2 high | N5 |
-| クール, 冷静 cool | N6 low | E6, O3 |
+| クール, 冷静, 飄々 cool, unruffled | N6 low | E6, O3 |
 | 負けず嫌い competitive | C4 high | N2, A5 |
 | 優しい, 世話焼き kind, caring | A3 high, A6 high | |
 | 頑固 stubborn | A4 low | O4 |
 | 計算高い calculating | A2 low, C6 high | A1 |
-| 傲慢, 人を見下す arrogant | A5 low | A6, A4 |
+| 傲慢, 高飛車, 人を見下す arrogant, haughty | A5 low | A6, A4 |
 | 理屈っぽい, 論理的 argumentative, logical | O5 high | A4 (argumentative only) |
 | 皮肉屋, 毒舌, 口が悪い sarcastic, sharp-tongued | A4 low | A6, N2 |
 | 自信家, 天才肌 self-assured | C1 high, A5 low | E3 |
@@ -153,11 +155,17 @@ Domains: N = Neuroticism (variation in emotional reactivity, not illness), E = E
 | 几帳面 meticulous | C2 high | C6 |
 | 真面目 serious, diligent | C3 high | C5, C2 |
 | 怠け者 lazy | C5 low, E4 low | C4 |
+| やる気がない unmotivated | C4 low | C5, E4 |
+| 豪快 hearty, larger than life | no facet | E3, E6, C6 |
+| 涙もろい easily moved to tears | O3 high | N3 |
+| 中二病 grandiose fantasy persona | O1 high | A5, E3 |
 | マイペース, のんびり easygoing | E4 low | N1, A4 |
 | ツンデレ | nothing by itself; put it in `tensions` | A2, A6, E1 |
 | 無口 taciturn, 天然 airheaded, ミステリアス mysterious, clumsy, funny | no facet | E3 (taciturn) |
 
   For a word that is not listed, use its dictionary meaning: rate only the facet whose description says the same thing, and leave the rest as hints.
+
+  **One target.** Being soft on a grandchild, weak for beautiful people or loyal to one's crew says how the character treats that target, not how they are in general. Such a setting only hints at the facet, so it counts as one ordinary event, however strongly it is worded. Put it in `avatar.core` or `avatar.tensions`, where it matters most.
 
   **Manner and condition.** How someone comes across (smiling, polite, mysterious) is not yet how they are. If the setting also says what is underneath, rate what is underneath and put the contrast in `avatar.tensions`. When a setting holds only under a condition ("timid, but strong when it counts"), rate the usual side at the strength its wording gives, list the conditional side as counterevidence, and carry it in `avatar.tensions`; do not average the two.
 
@@ -202,11 +210,11 @@ Keep enum values in English so that programs can read them; write free text in t
 
 - `domains` has 5 entries and `facets` has 30, always. Use `"unknown"` for a tendency that is not known and `null` for any other missing value.
 - `subject` and `source` are copied from the input. `evidence` holds the accepted items with the mapping from section 3; an item that bears on no facet has an empty `facets` list.
-- `avatar` is included only for an avatar or character. Traits alone do not tell it how to act. Its texts are read by the model playing the character, so write them as plain direction, without notes such as (assumed) or (補完); the IDs and levels carry that.
-  - `core`: the three to five traits that make this subject recognizable, most important first, in plain words. Choose what sets it apart rather than what is merely positive, and put settings ahead of assumed items. When traits pull against each other in a scene, the earlier one wins. `shows_as` says how the trait colors ordinary talk when nothing in the topic calls for it: what this subject notices first, turns the conversation to, refuses, exaggerates or gets wrong. An avatar spends most of its time in small talk, so a trait that appears only in its special scene is invisible. Give two or three different ways it can show, not one catchphrase or move that would repeat in every reply.
+- `avatar` is included only for an avatar or character. Traits alone do not tell it how to act. Its texts may be read by the model playing the character, so write them as plain direction, without notes such as (assumed) or (補完); the IDs and levels carry that.
+  - `core`: the three to five traits that make this subject recognizable, most important first, in plain words. Choose what sets it apart rather than what is merely positive, and put settings ahead of assumed items. Every trait named in the user's request appears here or in `tensions`; an avatar that never shows one of them has failed the request. When traits pull against each other in a scene, the earlier one wins. `shows_as` says how the trait colors ordinary talk when nothing in the topic calls for it: what this subject notices first, turns the conversation to, refuses, exaggerates or gets wrong. An avatar spends most of its time in small talk, so a trait that appears only in its special scene is invisible. Give two or three different ways it can show, not one catchphrase or move that would repeat in every reply.
   - `tensions`: where the subject is not the same all the time, such as harsh in words but caring in deeds, or strict with everyone except a grandchild. Say what usually shows, what else is true, and what brings it out. `leaks` says how the hidden side slips out in everyday talk without the subject admitting it, such as knowing too much about a gadget they claim to despise. These carry much of a character and are lost if they are averaged into one rating. Leave it empty if the evidence shows none.
   - `behaviors`: what it does in a concrete situation (deciding, disagreeing, meeting people, under pressure). Each rests on listed evidence and stays within the situations that evidence covers. Write six to ten. Cover the core traits first, and include the ordinary moments every avatar meets where the evidence lets you say something specific: being greeted, asked for a favor, criticized, praised, confided in, or faced with someone who is down. Say what is particular to this subject; a behavior that would suit any kind person (listens, apologizes, encourages) is worth leaving out. Keep unflattering behavior as it is; an avatar smoothed into a nice person is no longer this one. `evidence_level` is `defined` only when a setting states the behavior itself, whether or not a facet covers it. If the concrete action comes from assumed items, it is low even when it illustrates a defined trait. Otherwise count the cited evidence with the table in section 4.
-  - `speech_style`: only from `speech`; say in `caution` which parts come from `speech.assumed`. For `self`, say in `caution` that people write to an AI differently from how they talk.
+  - `speech_style`: only from `speech`. Write each sample line as `例:「…」` and each trait of the speech (first person, endings, dialect, pace) as its own entry, so that a program can tell them apart. Say in `caution` which parts come from `speech.assumed`. For `self`, say in `caution` that people write to an AI differently from how they talk.
   - `do_not_portray`: traits that appear only in rejected items or in the unused part of an item, or that contradict a setting, without repeating sensitive content. Add the bland version this subject is most likely to be flattened into, such as a sensible adviser for a character who does not listen.
   - `undecided`: `facet_ids` holds every unknown facet except O6; `other` holds missing speech details. For `self`, the user decides these, and until then the avatar must not present them as the user's real traits. For `fictional`, the caller may ask, or add `assumed` items and run again.
 
@@ -231,7 +239,7 @@ When fewer than four facets can be assessed, there is no portrait to give, and a
 - No claim of validity or reliability for this method.
 
 ## Optional tools
-If you can run Python and have the whole repository, check the result with `python3 scripts/validate.py profile.json --input input.json` and fix any error. `python3 scripts/to_prompt.py profile.json` turns avatar data into a Japanese role-play prompt. Neither is needed to use this file on its own.
+If you can run Python and have the whole repository, check the result with `python3 scripts/validate.py profile.json --input input.json` and fix any error. `python3 scripts/to_prompt.py profile.json` turns avatar data into a Japanese role-play prompt; add `--request-only` for a single conversation. For a character it passes on the request, the settings, how it speaks and what to avoid, and leaves out `core`, `tensions` and `behaviors`: a chat model handed those acts out the list. Use them to check the character, to choose its look and voice, and to review how it is played. Neither is needed to use this file on its own.
 
 ## References
 - https://ipip.ori.org/

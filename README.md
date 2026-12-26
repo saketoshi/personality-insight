@@ -34,7 +34,7 @@ History access depends on product, permissions and settings. No network access, 
 Python 3 only, no packages.
 
 - `python3 scripts/validate.py profile.json --input input.json` checks an output (or an input alone) against the rules in the skill.
-- `python3 scripts/to_prompt.py profile.json` turns avatar data into a Japanese role-play prompt for a chat model.
+- `python3 scripts/to_prompt.py profile.json` turns avatar data into a Japanese role-play prompt for a chat model: the request, settings, speech and what to avoid. `--request-only` drops the last two for a single conversation. Why traits are left out: [avatar check](docs/methodology.md#avatar-check-small-synthetic).
 
 See [examples](examples/stubborn-professor/) for an input, its profile and its prompt.
 
@@ -69,4 +69,4 @@ MIT for the original skill and documentation. IPIP items are public domain; exte
 
 Synthetic test cases are in [evals](evals/).
 
-Version: 0.4.1 (experimental). Contributions and reproducibility reports are welcome; please use synthetic or de-identified data.
+Version: 0.4.2 (experimental). Contributions and reproducibility reports are welcome; please use synthetic or de-identified data.
