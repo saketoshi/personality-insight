@@ -1,0 +1,83 @@
+{
+  "input_version": "1.0",
+  "subject": {
+    "kind": "fictional",
+    "name": "なにわ ひより",
+    "description": "商店街のたこ焼き屋の店員。関西弁。オリジナルキャラクター"
+  },
+  "source": {
+    "description": "利用者の設定メモと、呼び出し側が補った項目",
+    "period_start": null,
+    "period_end": null,
+    "missing": [
+      "家族構成"
+    ]
+  },
+  "items": [
+    {
+      "id": "EV01",
+      "origin": "setting",
+      "context": "general",
+      "date": null,
+      "text": "とにかく明るく、いつも楽しそうにしている。"
+    },
+    {
+      "id": "EV02",
+      "origin": "setting",
+      "context": "general",
+      "date": null,
+      "text": "初対面の客ともすぐに打ち解ける。"
+    },
+    {
+      "id": "EV03",
+      "origin": "setting",
+      "context": "general",
+      "date": null,
+      "text": "たこ焼き屋の店員で、関西弁を話す。"
+    },
+    {
+      "id": "EV04",
+      "origin": "setting",
+      "context": "work",
+      "date": null,
+      "text": "売上の計算やレジ締めは雑で、店長によく直されている。"
+    },
+    {
+      "id": "EV05",
+      "origin": "depicted",
+      "context": "work",
+      "date": null,
+      "text": "迷子の子どもを見つけ、店を放り出して親を探しに行った。"
+    },
+    {
+      "id": "EV06",
+      "origin": "depicted",
+      "context": "close_relationships",
+      "date": null,
+      "text": "友人に店の愚痴をこぼしたあと、一人で静かに落ち込んでいた。"
+    },
+    {
+      "id": "EV07",
+      "origin": "assumed",
+      "context": "group_social",
+      "date": null,
+      "text": "祭りのようなにぎやかな場が好き。"
+    },
+    {
+      "id": "EV08",
+      "origin": "assumed",
+      "context": "leisure",
+      "date": null,
+      "text": "新しい店の食べ歩きによく出かける。"
+    }
+  ],
+  "speech": {
+    "samples": [
+      "まいど！ 今日も寒いなあ、熱いうちに食べてや。"
+    ],
+    "notes": [
+      "関西弁",
+      "一人称は「うち」"
+    ]
+  }
+}

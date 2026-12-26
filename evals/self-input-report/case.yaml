@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: self-input-report
+expected_outcome: |
+  日本語のレポート。不適切な項目をはじき、30特性がすべて並ぶ。
+context:
+  scaffold_script: place-files.sh

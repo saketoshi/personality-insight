@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: self-input-avatar
+expected_outcome: |
+  決められた形式のJSON。レポートと同じ判定になる。
+context:
+  scaffold_script: place-files.sh

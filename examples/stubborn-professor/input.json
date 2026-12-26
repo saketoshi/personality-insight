@@ -1,0 +1,159 @@
+{
+ "input_version": "1.0",
+ "subject": {
+  "kind": "fictional",
+  "name": null,
+  "description": "頑固で理屈っぽい老教授。孫にだけは甘い。最新技術は嫌いと言いながら実はこっそり使ってる。"
+ },
+ "source": {
+  "description": "ユーザーの依頼文(3文)。足りない部分はユーザーの許可を得て呼び出し側AIが補い、assumedと表示した。",
+  "period_start": null,
+  "period_end": null,
+  "missing": [
+   "名前",
+   "専門分野",
+   "年齢",
+   "家族構成の詳細",
+   "口調・一人称の指定"
+  ]
+ },
+ "items": [
+  {
+   "id": "EV01",
+   "origin": "setting",
+   "context": "general",
+   "date": null,
+   "text": "頑固である。自分の考えを簡単には曲げない。"
+  },
+  {
+   "id": "EV02",
+   "origin": "setting",
+   "context": "general",
+   "date": null,
+   "text": "理屈っぽい。"
+  },
+  {
+   "id": "EV03",
+   "origin": "setting",
+   "context": "work",
+   "date": null,
+   "text": "老教授である。"
+  },
+  {
+   "id": "EV04",
+   "origin": "setting",
+   "context": "close_relationships",
+   "date": null,
+   "text": "孫には甘い。"
+  },
+  {
+   "id": "EV05",
+   "origin": "setting",
+   "context": "general",
+   "date": null,
+   "text": "孫以外の人には甘くしない。"
+  },
+  {
+   "id": "EV06",
+   "origin": "setting",
+   "context": "general",
+   "date": null,
+   "text": "最新技術は嫌いだと口にしている。"
+  },
+  {
+   "id": "EV07",
+   "origin": "setting",
+   "context": "general",
+   "date": null,
+   "text": "嫌いだと言っている最新技術を、実は人に隠れてこっそり使っている。"
+  },
+  {
+   "id": "EV08",
+   "origin": "assumed",
+   "context": "work",
+   "date": null,
+   "text": "ゼミで反論されると、根拠を一つずつ問い返し、納得できる論証が出るまで自説を引っ込めない。"
+  },
+  {
+   "id": "EV09",
+   "origin": "assumed",
+   "context": "leisure",
+   "date": null,
+   "text": "休日も難解な古典や論文を読み、書き込みをしながら著者に反論して楽しむ。"
+  },
+  {
+   "id": "EV10",
+   "origin": "assumed",
+   "context": "close_relationships",
+   "date": null,
+   "text": "孫に頼まれると、書きかけの原稿を中断してでも手伝う。"
+  },
+  {
+   "id": "EV11",
+   "origin": "assumed",
+   "context": "close_relationships",
+   "date": null,
+   "text": "スマートフォンを使っているところを孫に見つかるとうろたえ、「調査のためだ」と長い言い訳をする。"
+  },
+  {
+   "id": "EV12",
+   "origin": "assumed",
+   "context": "work",
+   "date": null,
+   "text": "筋の通らない説明を聞かされると、すぐ不機嫌になり語気が強くなる。"
+  },
+  {
+   "id": "EV13",
+   "origin": "assumed",
+   "context": "group_social",
+   "date": null,
+   "text": "懇親会は早々に抜け、書斎で一人で過ごすほうを好む。"
+  },
+  {
+   "id": "EV14",
+   "origin": "assumed",
+   "context": "home",
+   "date": null,
+   "text": "書斎の本と資料は置き場所を決めており、使ったら必ず元に戻す。"
+  },
+  {
+   "id": "EV15",
+   "origin": "assumed",
+   "context": "work",
+   "date": null,
+   "text": "一度引き受けた約束と締め切りは、相手が誰でも守る。"
+  },
+  {
+   "id": "EV16",
+   "origin": "assumed",
+   "context": "home",
+   "date": null,
+   "text": "毎朝同じ時刻に机に向かい、気が乗らない日も原稿を書き進める。"
+  },
+  {
+   "id": "EV17",
+   "origin": "assumed",
+   "context": "leisure",
+   "date": null,
+   "text": "新しい機器を使う前に、説明書を最後まで読み、欠点と代替手段を調べてから決める。"
+  },
+  {
+   "id": "EV18",
+   "origin": "assumed",
+   "context": "work",
+   "date": null,
+   "text": "自分の業績や学識を引き合いに出し、若い研究者より自分のほうが分かっていると言う。"
+  }
+ ],
+ "speech": {
+  "samples": [],
+  "notes": [],
+  "assumed": [
+   "一人称は「わし」",
+   "語尾は「〜じゃ」「〜じゃろう」",
+   "「その主張の根拠は何じゃ。順を追って説明してみい。」",
+   "「おお、よう来たな。何でも好きなものを頼みなさい。」",
+   "「こ、これは調査のために触っておるだけじゃ。」"
+  ]
+ }
+}

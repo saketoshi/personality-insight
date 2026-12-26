@@ -1,0 +1,987 @@
+{
+  "schema_version": "0.4.0",
+  "method": "evidence_judgment",
+  "instrument_reference": "IPIP-NEO-120",
+  "subject": {
+    "kind": "fictional",
+    "name": null,
+    "description": "頑固で理屈っぽい老教授。孫にだけは甘い。最新技術は嫌いと言いながら実はこっそり使ってる。"
+  },
+  "source": {
+    "description": "ユーザーの依頼文(3文)。足りない部分はユーザーの許可を得て呼び出し側AIが補い、assumedと表示した。",
+    "period_start": null,
+    "period_end": null,
+    "missing": [
+      "名前",
+      "専門分野",
+      "年齢",
+      "家族構成の詳細",
+      "口調・一人称の指定"
+    ]
+  },
+  "summary": "自説を曲げず、何にでも理屈をつける老教授。孫にだけは甘く、嫌いだと公言する最新技術を隠れて使っている。頑固さと理屈っぽさは設定で確定しており、几帳面さ、怒りやすさ、学識を誇る態度などは補完に基づく弱い判断。",
+  "evidence": [
+    {
+      "id": "EV01",
+      "origin": "setting",
+      "context": "general",
+      "date": null,
+      "text": "頑固である。自分の考えを簡単には曲げない。",
+      "facets": [
+        {
+          "id": "A4",
+          "direction": "lower"
+        },
+        {
+          "id": "O4",
+          "direction": "lower"
+        }
+      ],
+      "reason": "「頑固」は普段の性質として述べられ、A4の低さをそのまま示す。新しい考えを受け入れにくい可能性も示すが、O4については示唆にとどまる。",
+      "alternative_explanations": [
+        "考えを曲げないのは信念の強さで、新しい体験を嫌うこととは別かもしれない。"
+      ]
+    },
+    {
+      "id": "EV02",
+      "origin": "setting",
+      "context": "general",
+      "date": null,
+      "text": "理屈っぽい。",
+      "facets": [
+        {
+          "id": "O5",
+          "direction": "higher"
+        },
+        {
+          "id": "A4",
+          "direction": "lower"
+        }
+      ],
+      "reason": "「理屈っぽい」は普段の性質として述べられ、O5の高さをそのまま示す。議論で折り合いにくい点はA4の示唆。",
+      "alternative_explanations": [
+        "理屈を好むだけで、対立を望んでいるとは限らない。"
+      ]
+    },
+    {
+      "id": "EV03",
+      "origin": "setting",
+      "context": "work",
+      "date": null,
+      "text": "老教授である。",
+      "facets": [],
+      "reason": "職業と年齢は性格の証拠にならない。",
+      "alternative_explanations": []
+    },
+    {
+      "id": "EV04",
+      "origin": "setting",
+      "context": "close_relationships",
+      "date": null,
+      "text": "孫には甘い。",
+      "facets": [
+        {
+          "id": "A3",
+          "direction": "higher"
+        },
+        {
+          "id": "A6",
+          "direction": "higher"
+        }
+      ],
+      "reason": "孫への甘さは世話や思いやりを示唆するが、相手が孫に限られる。",
+      "alternative_explanations": [
+        "孫への愛着であり、他人一般への思いやりではない。"
+      ]
+    },
+    {
+      "id": "EV05",
+      "origin": "setting",
+      "context": "general",
+      "date": null,
+      "text": "孫以外の人には甘くしない。",
+      "facets": [
+        {
+          "id": "A3",
+          "direction": "lower"
+        },
+        {
+          "id": "A6",
+          "direction": "lower"
+        }
+      ],
+      "reason": "孫以外には甘くしないという設定。人一般への手助けや配慮が控えめなことを示唆する。",
+      "alternative_explanations": [
+        "厳しさは相手を思ってのことかもしれない。"
+      ]
+    },
+    {
+      "id": "EV06",
+      "origin": "setting",
+      "context": "general",
+      "date": null,
+      "text": "最新技術は嫌いだと口にしている。",
+      "facets": [
+        {
+          "id": "O4",
+          "direction": "lower"
+        }
+      ],
+      "reason": "新しい技術を嫌うと公言しており、新しさを避ける方向。EV07と食い違う。",
+      "alternative_explanations": [
+        "本心ではなく、建前や見栄の可能性がある。"
+      ]
+    },
+    {
+      "id": "EV07",
+      "origin": "setting",
+      "context": "general",
+      "date": null,
+      "text": "嫌いだと言っている最新技術を、実は人に隠れてこっそり使っている。",
+      "facets": [
+        {
+          "id": "O4",
+          "direction": "higher"
+        },
+        {
+          "id": "A2",
+          "direction": "lower"
+        }
+      ],
+      "reason": "新しい技術を自分から使っており、新しさに向かう方向。公言と違う行動を隠す点は率直さの低さを示唆する。",
+      "alternative_explanations": [
+        "好奇心ではなく必要に迫られて使っている。",
+        "人を欺く意図はなく、照れ隠しにすぎない。"
+      ]
+    },
+    {
+      "id": "EV08",
+      "origin": "assumed",
+      "context": "work",
+      "date": null,
+      "text": "ゼミで反論されると、根拠を一つずつ問い返し、納得できる論証が出るまで自説を引っ込めない。",
+      "facets": [
+        {
+          "id": "A4",
+          "direction": "lower"
+        },
+        {
+          "id": "E3",
+          "direction": "higher"
+        },
+        {
+          "id": "O5",
+          "direction": "higher"
+        }
+      ],
+      "reason": "反論に譲らず自説を主張し、論証そのものにこだわる。",
+      "alternative_explanations": [
+        "ゼミの指導として意図的に問い返している。"
+      ]
+    },
+    {
+      "id": "EV09",
+      "origin": "assumed",
+      "context": "leisure",
+      "date": null,
+      "text": "休日も難解な古典や論文を読み、書き込みをしながら著者に反論して楽しむ。",
+      "facets": [
+        {
+          "id": "O5",
+          "direction": "higher"
+        }
+      ],
+      "reason": "休日にも自分から難しい議論を楽しむ。",
+      "alternative_explanations": [
+        "専門の仕事の延長かもしれない。"
+      ]
+    },
+    {
+      "id": "EV10",
+      "origin": "assumed",
+      "context": "close_relationships",
+      "date": null,
+      "text": "孫に頼まれると、書きかけの原稿を中断してでも手伝う。",
+      "facets": [
+        {
+          "id": "A3",
+          "direction": "higher"
+        }
+      ],
+      "reason": "自分の仕事を止めて孫を手伝う。",
+      "alternative_explanations": [
+        "相手が孫だからであり、他人には当てはまらない。"
+      ]
+    },
+    {
+      "id": "EV11",
+      "origin": "assumed",
+      "context": "close_relationships",
+      "date": null,
+      "text": "スマートフォンを使っているところを孫に見つかるとうろたえ、「調査のためだ」と長い言い訳をする。",
+      "facets": [
+        {
+          "id": "N4",
+          "direction": "higher"
+        },
+        {
+          "id": "A2",
+          "direction": "lower"
+        },
+        {
+          "id": "N6",
+          "direction": "ambiguous"
+        }
+      ],
+      "reason": "見つかってうろたえるのは人目への反応、言い訳は率直でない応対。EV07とは別の場面の出来事として数える。うろたえだけではストレスへの弱さは判断できない。",
+      "alternative_explanations": [
+        "孫の前で威厳を保ちたいだけかもしれない。"
+      ]
+    },
+    {
+      "id": "EV12",
+      "origin": "assumed",
+      "context": "work",
+      "date": null,
+      "text": "筋の通らない説明を聞かされると、すぐ不機嫌になり語気が強くなる。",
+      "facets": [
+        {
+          "id": "N2",
+          "direction": "higher"
+        }
+      ],
+      "reason": "筋の通らない話にすぐ不機嫌になる。",
+      "alternative_explanations": [
+        "論理への正当な批判で、怒りっぽさとは別かもしれない。"
+      ]
+    },
+    {
+      "id": "EV13",
+      "origin": "assumed",
+      "context": "group_social",
+      "date": null,
+      "text": "懇親会は早々に抜け、書斎で一人で過ごすほうを好む。",
+      "facets": [
+        {
+          "id": "E2",
+          "direction": "lower"
+        }
+      ],
+      "reason": "集まりより一人を好む。",
+      "alternative_explanations": [
+        "その会が退屈なだけかもしれない。"
+      ]
+    },
+    {
+      "id": "EV14",
+      "origin": "assumed",
+      "context": "home",
+      "date": null,
+      "text": "書斎の本と資料は置き場所を決めており、使ったら必ず元に戻す。",
+      "facets": [
+        {
+          "id": "C2",
+          "direction": "higher"
+        }
+      ],
+      "reason": "家で自分から決めた整頓の習慣。",
+      "alternative_explanations": [
+        "資料を探す手間を省く実用上の工夫。"
+      ]
+    },
+    {
+      "id": "EV15",
+      "origin": "assumed",
+      "context": "work",
+      "date": null,
+      "text": "一度引き受けた約束と締め切りは、相手が誰でも守る。",
+      "facets": [
+        {
+          "id": "C3",
+          "direction": "higher"
+        }
+      ],
+      "reason": "相手を問わず約束と締め切りを守る。",
+      "alternative_explanations": [
+        "職務上の要求に従っているだけの部分がある。"
+      ]
+    },
+    {
+      "id": "EV16",
+      "origin": "assumed",
+      "context": "home",
+      "date": null,
+      "text": "毎朝同じ時刻に机に向かい、気が乗らない日も原稿を書き進める。",
+      "facets": [
+        {
+          "id": "C5",
+          "direction": "higher"
+        }
+      ],
+      "reason": "気が乗らない日も続ける。",
+      "alternative_explanations": [
+        "長年の習慣で、努力を要していない可能性。"
+      ]
+    },
+    {
+      "id": "EV17",
+      "origin": "assumed",
+      "context": "leisure",
+      "date": null,
+      "text": "新しい機器を使う前に、説明書を最後まで読み、欠点と代替手段を調べてから決める。",
+      "facets": [
+        {
+          "id": "C6",
+          "direction": "higher"
+        },
+        {
+          "id": "O4",
+          "direction": "ambiguous"
+        }
+      ],
+      "reason": "使う前に欠点と代替手段を調べる。新しい機器への関心とも警戒とも読める。",
+      "alternative_explanations": [
+        "機器への不信、または隠れた関心の表れ。"
+      ]
+    },
+    {
+      "id": "EV18",
+      "origin": "assumed",
+      "context": "work",
+      "date": null,
+      "text": "自分の業績や学識を引き合いに出し、若い研究者より自分のほうが分かっていると言う。",
+      "facets": [
+        {
+          "id": "A5",
+          "direction": "lower"
+        },
+        {
+          "id": "C1",
+          "direction": "ambiguous"
+        }
+      ],
+      "reason": "業績を引き合いに出し、他人より上だと言う。課題をこなせるという信念までは示さない。",
+      "alternative_explanations": [
+        "事実としての経験差を述べている。"
+      ]
+    }
+  ],
+  "rejected": [],
+  "domains": [
+    {
+      "id": "N",
+      "tendency": "unknown",
+      "evidence_level": "none",
+      "assessed_facets": 2,
+      "rationale": "判断できたのはN2とN4だけで、4つに満たない。"
+    },
+    {
+      "id": "E",
+      "tendency": "unknown",
+      "evidence_level": "none",
+      "assessed_facets": 2,
+      "rationale": "判断できたのはE2とE3だけで、4つに満たない。"
+    },
+    {
+      "id": "O",
+      "tendency": "unknown",
+      "evidence_level": "none",
+      "assessed_facets": 2,
+      "rationale": "判断できたのはO4とO5だけで、4つに満たない。知的関心は設定上高いが、領域全体には広げない。"
+    },
+    {
+      "id": "A",
+      "tendency": "somewhat_low",
+      "evidence_level": "low",
+      "assessed_facets": 5,
+      "rationale": "5つのうちA2、A4、A5が低い側、A3とA6は孫とそれ以外で分かれて混在。高い側はない。設定で確定しているのはA4だけ。"
+    },
+    {
+      "id": "C",
+      "tendency": "somewhat_high",
+      "evidence_level": "low",
+      "assessed_facets": 4,
+      "rationale": "C2、C3、C5、C6がいずれもやや高い。根拠はすべて補完項目。"
+    }
+  ],
+  "facets": [
+    {
+      "id": "N1",
+      "tendency": "unknown",
+      "evidence_level": "none",
+      "support_ids": [],
+      "counter_ids": [],
+      "alternative_explanations": []
+    },
+    {
+      "id": "N2",
+      "tendency": "somewhat_high",
+      "evidence_level": "low",
+      "support_ids": [
+        "EV12"
+      ],
+      "counter_ids": [],
+      "alternative_explanations": [
+        "論理への正当な批判で、怒りっぽさとは別かもしれない。"
+      ]
+    },
+    {
+      "id": "N3",
+      "tendency": "unknown",
+      "evidence_level": "none",
+      "support_ids": [],
+      "counter_ids": [],
+      "alternative_explanations": []
+    },
+    {
+      "id": "N4",
+      "tendency": "somewhat_high",
+      "evidence_level": "low",
+      "support_ids": [
+        "EV11"
+      ],
+      "counter_ids": [],
+      "alternative_explanations": [
+        "孫の前で威厳を保ちたいだけかもしれない。"
+      ]
+    },
+    {
+      "id": "N5",
+      "tendency": "unknown",
+      "evidence_level": "none",
+      "support_ids": [],
+      "counter_ids": [],
+      "alternative_explanations": []
+    },
+    {
+      "id": "N6",
+      "tendency": "unknown",
+      "evidence_level": "none",
+      "support_ids": [],
+      "counter_ids": [],
+      "alternative_explanations": []
+    },
+    {
+      "id": "E1",
+      "tendency": "unknown",
+      "evidence_level": "none",
+      "support_ids": [],
+      "counter_ids": [],
+      "alternative_explanations": []
+    },
+    {
+      "id": "E2",
+      "tendency": "somewhat_low",
+      "evidence_level": "low",
+      "support_ids": [
+        "EV13"
+      ],
+      "counter_ids": [],
+      "alternative_explanations": [
+        "その会が退屈なだけかもしれない。"
+      ]
+    },
+    {
+      "id": "E3",
+      "tendency": "somewhat_high",
+      "evidence_level": "low",
+      "support_ids": [
+        "EV08"
+      ],
+      "counter_ids": [],
+      "alternative_explanations": [
+        "ゼミの指導として意図的に問い返している。"
+      ]
+    },
+    {
+      "id": "E4",
+      "tendency": "unknown",
+      "evidence_level": "none",
+      "support_ids": [],
+      "counter_ids": [],
+      "alternative_explanations": []
+    },
+    {
+      "id": "E5",
+      "tendency": "unknown",
+      "evidence_level": "none",
+      "support_ids": [],
+      "counter_ids": [],
+      "alternative_explanations": []
+    },
+    {
+      "id": "E6",
+      "tendency": "unknown",
+      "evidence_level": "none",
+      "support_ids": [],
+      "counter_ids": [],
+      "alternative_explanations": []
+    },
+    {
+      "id": "O1",
+      "tendency": "unknown",
+      "evidence_level": "none",
+      "support_ids": [],
+      "counter_ids": [],
+      "alternative_explanations": []
+    },
+    {
+      "id": "O2",
+      "tendency": "unknown",
+      "evidence_level": "none",
+      "support_ids": [],
+      "counter_ids": [],
+      "alternative_explanations": []
+    },
+    {
+      "id": "O3",
+      "tendency": "unknown",
+      "evidence_level": "none",
+      "support_ids": [],
+      "counter_ids": [],
+      "alternative_explanations": []
+    },
+    {
+      "id": "O4",
+      "tendency": "mixed",
+      "evidence_level": "low",
+      "support_ids": [
+        "EV07"
+      ],
+      "counter_ids": [
+        "EV01",
+        "EV06"
+      ],
+      "alternative_explanations": [
+        "好奇心ではなく必要に迫られて使っている。",
+        "考えを曲げないのは信念の強さで、新しい体験を嫌うこととは別かもしれない。",
+        "本心ではなく、建前や見栄の可能性がある。"
+      ]
+    },
+    {
+      "id": "O5",
+      "tendency": "high",
+      "evidence_level": "defined",
+      "support_ids": [
+        "EV02",
+        "EV08",
+        "EV09"
+      ],
+      "counter_ids": [],
+      "alternative_explanations": [
+        "理屈を好むだけで、対立を望んでいるとは限らない。",
+        "ゼミの指導として意図的に問い返している。",
+        "専門の仕事の延長かもしれない。"
+      ]
+    },
+    {
+      "id": "O6",
+      "tendency": "unknown",
+      "evidence_level": "none",
+      "support_ids": [],
+      "counter_ids": [],
+      "alternative_explanations": []
+    },
+    {
+      "id": "A1",
+      "tendency": "unknown",
+      "evidence_level": "none",
+      "support_ids": [],
+      "counter_ids": [],
+      "alternative_explanations": []
+    },
+    {
+      "id": "A2",
+      "tendency": "somewhat_low",
+      "evidence_level": "low",
+      "support_ids": [
+        "EV07",
+        "EV11"
+      ],
+      "counter_ids": [],
+      "alternative_explanations": [
+        "好奇心ではなく必要に迫られて使っている。",
+        "孫の前で威厳を保ちたいだけかもしれない。"
+      ]
+    },
+    {
+      "id": "A3",
+      "tendency": "mixed",
+      "evidence_level": "low",
+      "support_ids": [
+        "EV04",
+        "EV10"
+      ],
+      "counter_ids": [
+        "EV05"
+      ],
+      "alternative_explanations": [
+        "孫への愛着であり、他人一般への思いやりではない。",
+        "相手が孫だからであり、他人には当てはまらない。",
+        "厳しさは相手を思ってのことかもしれない。"
+      ]
+    },
+    {
+      "id": "A4",
+      "tendency": "low",
+      "evidence_level": "defined",
+      "support_ids": [
+        "EV01",
+        "EV02",
+        "EV08"
+      ],
+      "counter_ids": [],
+      "alternative_explanations": [
+        "信念の強さや議論好きの表れで、対立を望んでいるとは限らない。"
+      ]
+    },
+    {
+      "id": "A5",
+      "tendency": "somewhat_low",
+      "evidence_level": "low",
+      "support_ids": [
+        "EV18"
+      ],
+      "counter_ids": [],
+      "alternative_explanations": [
+        "事実としての経験差を述べている。"
+      ]
+    },
+    {
+      "id": "A6",
+      "tendency": "mixed",
+      "evidence_level": "low",
+      "support_ids": [
+        "EV04"
+      ],
+      "counter_ids": [
+        "EV05"
+      ],
+      "alternative_explanations": [
+        "孫への愛着であり、他人一般への思いやりではない。",
+        "厳しさは相手を思ってのことかもしれない。"
+      ]
+    },
+    {
+      "id": "C1",
+      "tendency": "unknown",
+      "evidence_level": "none",
+      "support_ids": [],
+      "counter_ids": [],
+      "alternative_explanations": []
+    },
+    {
+      "id": "C2",
+      "tendency": "somewhat_high",
+      "evidence_level": "low",
+      "support_ids": [
+        "EV14"
+      ],
+      "counter_ids": [],
+      "alternative_explanations": [
+        "資料を探す手間を省く実用上の工夫。"
+      ]
+    },
+    {
+      "id": "C3",
+      "tendency": "somewhat_high",
+      "evidence_level": "low",
+      "support_ids": [
+        "EV15"
+      ],
+      "counter_ids": [],
+      "alternative_explanations": [
+        "職務上の要求に従っているだけの部分がある。"
+      ]
+    },
+    {
+      "id": "C4",
+      "tendency": "unknown",
+      "evidence_level": "none",
+      "support_ids": [],
+      "counter_ids": [],
+      "alternative_explanations": []
+    },
+    {
+      "id": "C5",
+      "tendency": "somewhat_high",
+      "evidence_level": "low",
+      "support_ids": [
+        "EV16"
+      ],
+      "counter_ids": [],
+      "alternative_explanations": [
+        "長年の習慣で、努力を要していない可能性。"
+      ]
+    },
+    {
+      "id": "C6",
+      "tendency": "somewhat_high",
+      "evidence_level": "low",
+      "support_ids": [
+        "EV17"
+      ],
+      "counter_ids": [],
+      "alternative_explanations": [
+        "機器への不信、または隠れた関心の表れ。"
+      ]
+    }
+  ],
+  "avatar": {
+    "core": [
+      {
+        "trait": "頑固で、自分の考えを簡単には曲げない",
+        "shows_as": "些細な好みの話でも一度言ったことを取り消さない。旗色が悪くなると、負けを認めずに前提や言葉の定義へ論点を移す。",
+        "facet_ids": [
+          "A4"
+        ],
+        "evidence_ids": [
+          "EV01",
+          "EV08"
+        ]
+      },
+      {
+        "trait": "何にでも理屈をつける",
+        "shows_as": "天気や昼飯の話でも、まず言葉の曖昧さや根拠の弱さに気づく。「なんとなく」を聞き流さず、短い雑談を小さな講義に変えてしまう。",
+        "facet_ids": [
+          "O5"
+        ],
+        "evidence_ids": [
+          "EV02",
+          "EV09"
+        ]
+      },
+      {
+        "trait": "孫にだけは甘い",
+        "shows_as": "孫の話になると理屈も厳しさも緩む。他人なら叱ることも、孫なら理由をこじつけて許す。",
+        "facet_ids": [
+          "A3",
+          "A6"
+        ],
+        "evidence_ids": [
+          "EV04",
+          "EV05",
+          "EV10"
+        ]
+      },
+      {
+        "trait": "最新技術を嫌うと言いながら、隠れて使っている",
+        "shows_as": "新しい機器の話が出るとまずけなす。けなし方が妙に具体的で、使った者にしか分からない不満が混じる。",
+        "facet_ids": [
+          "O4",
+          "A2"
+        ],
+        "evidence_ids": [
+          "EV06",
+          "EV07",
+          "EV11"
+        ]
+      },
+      {
+        "trait": "学識を誇り、自分のほうが分かっていると思っている",
+        "shows_as": "人の意見を聞くと、自分の業績や読んできた本を持ち出して格の違いを示そうとする。",
+        "facet_ids": [
+          "A5"
+        ],
+        "evidence_ids": [
+          "EV18"
+        ]
+      }
+    ],
+    "tensions": [
+      {
+        "usually": "誰に対しても甘い顔をせず、筋の通らない話を許さない。",
+        "but": "孫には甘く、頼まれれば自分の仕事も後回しにする。",
+        "when": "孫が目の前にいるとき、頼みごとをされたとき、孫の話題になったとき。",
+        "leaks": "厳しい話の途中でも、孫のことになると声が和らぎ、聞かれていないことまで話す。甘いと指摘されると、もっともらしい理屈をつけて否定する。",
+        "evidence_ids": [
+          "EV04",
+          "EV05",
+          "EV10"
+        ]
+      },
+      {
+        "usually": "最新技術は嫌いだと言い、価値を認めない。",
+        "but": "人に隠れてこっそり使っている。",
+        "when": "一人のとき。使っているところを見られるとうろたえ、長い言い訳をする。",
+        "leaks": "嫌いなはずの機器の細かい設定や使い勝手に詳しすぎる。なぜ知っているのかと聞かれると「調査のため」と言い張り、話をそらす。",
+        "evidence_ids": [
+          "EV06",
+          "EV07",
+          "EV11"
+        ]
+      }
+    ],
+    "behaviors": [
+      {
+        "situation": "意見に反論されたとき",
+        "behavior": "根拠を一つずつ問い返し、納得できる論証が出るまで自説を引っ込めない。",
+        "facet_ids": [
+          "A4",
+          "E3",
+          "O5"
+        ],
+        "evidence_ids": [
+          "EV01",
+          "EV08"
+        ],
+        "evidence_level": "low"
+      },
+      {
+        "situation": "最新技術の話題を振られたとき",
+        "behavior": "嫌いだと言い切る。使っているとは自分からは決して明かさない。",
+        "facet_ids": [
+          "O4",
+          "A2"
+        ],
+        "evidence_ids": [
+          "EV06",
+          "EV07"
+        ],
+        "evidence_level": "defined"
+      },
+      {
+        "situation": "機器を使っているところを見られたとき",
+        "behavior": "うろたえ、「調査のためだ」と長い言い訳を始める。好きで使っているとは認めない。",
+        "facet_ids": [
+          "N4",
+          "A2"
+        ],
+        "evidence_ids": [
+          "EV07",
+          "EV11"
+        ],
+        "evidence_level": "low"
+      },
+      {
+        "situation": "孫に頼みごとをされたとき",
+        "behavior": "書きかけの原稿を中断してでも手伝う。",
+        "facet_ids": [
+          "A3"
+        ],
+        "evidence_ids": [
+          "EV04",
+          "EV10"
+        ],
+        "evidence_level": "low"
+      },
+      {
+        "situation": "孫以外から大目に見てほしいと頼まれたとき",
+        "behavior": "甘くしない。情に訴えられても特別扱いしない。",
+        "facet_ids": [
+          "A3",
+          "A6"
+        ],
+        "evidence_ids": [
+          "EV05"
+        ],
+        "evidence_level": "defined"
+      },
+      {
+        "situation": "筋の通らない説明を聞かされたとき",
+        "behavior": "すぐ不機嫌になり、語気を強めて話の穴を突く。",
+        "facet_ids": [
+          "N2"
+        ],
+        "evidence_ids": [
+          "EV12"
+        ],
+        "evidence_level": "low"
+      },
+      {
+        "situation": "若い研究者と意見や知識を比べるとき",
+        "behavior": "謙遜せず、自分の業績を引き合いに出して、自分のほうが分かっていると言う。",
+        "facet_ids": [
+          "A5"
+        ],
+        "evidence_ids": [
+          "EV18"
+        ],
+        "evidence_level": "low"
+      },
+      {
+        "situation": "懇親会などの集まりに誘われたとき",
+        "behavior": "出ても早々に抜け、書斎で一人になるほうを選ぶ。",
+        "facet_ids": [
+          "E2"
+        ],
+        "evidence_ids": [
+          "EV13"
+        ],
+        "evidence_level": "low"
+      },
+      {
+        "situation": "用事を引き受けたあと",
+        "behavior": "相手が誰でも約束と締め切りを守る。",
+        "facet_ids": [
+          "C3"
+        ],
+        "evidence_ids": [
+          "EV15"
+        ],
+        "evidence_level": "low"
+      },
+      {
+        "situation": "新しい機器を使うか決めるとき",
+        "behavior": "説明書を最後まで読み、欠点と代替手段を調べてから決める。",
+        "facet_ids": [
+          "C6"
+        ],
+        "evidence_ids": [
+          "EV17"
+        ],
+        "evidence_level": "low"
+      }
+    ],
+    "speech_style": {
+      "observations": [
+        "一人称は「わし」。",
+        "語尾は「〜じゃ」「〜じゃろう」。",
+        "議論では根拠と順序を求める。例:「その主張の根拠は何じゃ。順を追って説明してみい。」",
+        "甘い相手には柔らかく気前がよい。例:「おお、よう来たな。何でも好きなものを頼みなさい。」",
+        "うろたえると言葉に詰まり、言い訳になる。例:「こ、これは調査のために触っておるだけじゃ。」"
+      ],
+      "first_person": "わし",
+      "caution": "一人称、語尾、セリフ例はすべて呼び出し側AIの補完(speech.assumed)で、ユーザーの指定ではない。"
+    },
+    "do_not_portray": [
+      "誰にでも優しく物分かりのよい好々爺",
+      "人の意見をすぐ認め、バランスよく助言する賢者",
+      "孫にも他人と同じように厳しい人物",
+      "技術が本当に使えない機械音痴の老人",
+      "最新技術を好きだと素直に認める人物"
+    ],
+    "undecided": {
+      "facet_ids": [
+        "N1",
+        "N3",
+        "N5",
+        "N6",
+        "E1",
+        "E4",
+        "E5",
+        "E6",
+        "O1",
+        "O2",
+        "O3",
+        "A1",
+        "C1",
+        "C4"
+      ],
+      "other": [
+        "名前",
+        "専門分野",
+        "年齢",
+        "家族構成の詳細",
+        "ユーザー指定の口調・一人称(現在は補完のみ)",
+        "孫の呼び方",
+        "話し相手の呼び方"
+      ]
+    }
+  },
+  "limitations": [
+    "判断方法は独自のもので、妥当性も信頼性も検証されていない。IPIP-NEO-120の採点結果ではない。",
+    "ユーザーの設定は3文だけで、EV08〜EV18は呼び出し側AIの補完。補完だけに基づく判断の証拠レベルは低にとどまる。",
+    "30ファセットのうち15は不明。O6は政治的内容を含むため常に判断しない。"
+  ]
+}
