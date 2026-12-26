@@ -3,7 +3,7 @@ name: personality-insight
 description: Judge a personality profile (five domains and 30 facets of IPIP-NEO-120) from evidence items supplied in a fixed input format, and output it as JSON, avatar settings or a report. Works for the user themselves and for fictional characters. Use for avatar or character personality (性格設定), self-reflection or Big Five analysis. Does not collect history or research characters; the calling AI prepares the input. Not a clinical assessment or standardized test.
 license: MIT
 metadata:
-  version: "0.3.0"
+  version: "0.4.0"
   language: en
 ---
 
@@ -31,7 +31,7 @@ It uses Johnson's (2014) IPIP-NEO-120 taxonomy, not its questionnaire scoring. T
 }
 ```
 
-- `subject.kind`: `self` (the user) or `fictional`.
+- `subject.kind`: `self` (the user) or `fictional`. `subject.description`: for a character, the user's request in their own words, unshortened; paraphrase loses flavor that no rating brings back.
 - `items`: one event, habit or setting per item, in plain words, without a facet or rating; choosing those is this skill's job. IDs are EV01, EV02, ... (never E1, which is a facet).
 - `origin`, which decides how far an item can be trusted:
 
@@ -45,7 +45,7 @@ It uses Johnson's (2014) IPIP-NEO-120 taxonomy, not its questionnaire scoring. T
 | assumed | Filled in by the calling AI to complete the character | fictional |
 | other | Anything else, such as another person's words or an AI's opinion; always rejected, so it is better left out | - |
 
-- `context`: work, study, home, close_relationships, group_social, leisure (all hobbies, arts and self-directed learning), or general when the item is not tied to one area of life. Use the area of life the event belongs to, not the topic of the chat.
+- `context`: work, study, home, close_relationships, group_social, leisure (all hobbies, arts and self-directed learning), adventure (battles, missions, training for them and other crises, mostly in fiction), or general when the item is not tied to one area of life. Use the area of life the event belongs to, not the topic of the chat. If a context is plainly mislabelled, judge by the right one and say so in `reason`.
 - `date`: as precise as known, from `2025` to `2025-03-04`, or null.
 - `speech.samples`: words the subject actually says. `speech.notes`: stated speech traits such as dialect or first person (一人称). `speech.assumed`: samples or traits the calling AI filled in, for `fictional` only.
 - `source`: what the caller actually looked at. Pass it on unchanged and never claim more.
@@ -120,10 +120,39 @@ Domains: N = Neuroticism (variation in emotional reactivity, not illness), E = E
 | low | 1, or any number within a single context, or only `assumed` items | 0 or 1 (any, if only `assumed`) | tendency no stronger than somewhat_high or somewhat_low |
 | medium | 2 or more | 2 or more | broadly consistent |
 | high | 4 or more | 2 or more | concrete statements or actions, counterevidence considered; for `self`, multiple periods |
-| defined | a `setting` item states the trait itself | any | fictional only; the character is so by definition, so strength follows the wording |
+| defined | at least one `setting` item states the trait itself | any | fictional only; the character is so by definition |
 
-  `general` adds no context to the count. `assumed` items never raise a level above low. A `setting` item that only hints at a trait counts as an ordinary event. If settings and depictions differ, keep `defined` and list the depiction as counterevidence. An unknown facet always has level none, and no other facet does. The level says how well grounded a judgment is; it is not a statistical confidence or accuracy.
-- **Domains:** with fewer than four of six facets assessed, the domain is unknown with level none. Otherwise its tendency is the direction shared by at least four assessed facets, with at most one pointing the other way, and mixed if there is no such agreement. Use high or low only when most assessed facets are themselves high or low. Its evidence level is the highest level that at least four assessed facets reach, in the order low, medium, high, defined. Do not impute missing facets.
+  `general` adds no context to the count. `assumed` items never raise a level above low.
+
+  A setting states a trait when it says how the character generally is or always acts and that is the ordinary meaning of the facet. A setting that describes one occasion or a role, or that could be explained in several ways, only hints and counts as an ordinary event. Everyday trait words map as follows, so that the same word gives the same result each time; judge words not listed by the nearest entry.
+
+| Word | States | May also hint at |
+|---|---|---|
+| 明るい, 陽気 cheerful | E6 high | E1 |
+| 人懐こい, すぐ打ち解ける outgoing | E1 high | A1, E2 |
+| 人見知り, 内気 shy | E1 low, N4 high | E3 |
+| 心配性, 臆病 worrier, timid | N1 high | N6, C6 |
+| ネガティブ, 根暗 gloomy | E6 low | N1, N3, C1 |
+| 短気, 怒りっぽい short-tempered | N2 high | N5 |
+| クール, 冷静 cool | N6 low | E6, O3 |
+| 負けず嫌い competitive | C4 high | N2, A5 |
+| 優しい, 世話焼き kind, caring | A3 high, A6 high | |
+| 頑固 stubborn | A4 low | O4 |
+| 計算高い calculating | A2 low, C6 high | A1 |
+| 傲慢, 人を見下す arrogant | A5 low | A6, A4 |
+| 理屈っぽい, 論理的 argumentative, logical | O5 high | A4 (argumentative only) |
+| 真面目 serious, diligent | C3 high | C5, C2 |
+| 怠け者 lazy | C5 low, E4 low | C4 |
+| マイペース, のんびり easygoing | E4 low | N1, A4 |
+| ツンデレ | nothing by itself; put it in `tensions` | A2, A6, E1 |
+| 無口 taciturn, 天然 airheaded, clumsy, funny | no facet | E3 (taciturn) |
+
+  **Traits outside the 30 facets** are not lost: how much someone talks, clumsiness, humor and the like go into `avatar.core`, `behaviors` or `speech_style` with an empty `facet_ids`. Do not stretch a facet to give them a home.
+
+  Strength under `defined` follows the wording: unqualified or emphatic ("always", "absolutely") is high or low; softened ("a little", "tends to") is somewhat_high or somewhat_low. Two settings that point opposite ways make the facet mixed, still `defined`, and belong in `avatar.tensions`. A depiction or assumed item that goes against a setting is listed as counterevidence and does not change the tendency. For a mixed facet, `support_ids` holds the higher direction and `counter_ids` the lower.
+
+  An unknown facet always has level none, and no other facet does. The level says how well grounded a judgment is; it is not a statistical confidence or accuracy.
+- **Domains:** with fewer than four of six facets assessed, the domain is unknown with level none. Otherwise count the assessed facets that lean high and those that lean low. If one side has at least half of the assessed facets and at least two more than the other, that is the direction; if not, the domain is mixed. Use high or low only when most assessed facets are themselves high or low, otherwise somewhat_high or somewhat_low. Its evidence level is the highest level that at least half of the assessed facets reach, in the order low, medium, high, defined. Do not impute missing facets.
 - No numerical scores by default. On explicit request, use only ordinal codes: low=1, somewhat_low=2, mixed=3, somewhat_high=4, high=5, unknown=null.
 - Never use a judged profile to answer the published IPIP-NEO-120 questionnaire.
 
@@ -135,7 +164,7 @@ Keep enum values in English so that programs can read them; write free text in t
 
 ```json
 {
-  "schema_version": "0.3.0",
+  "schema_version": "0.4.0",
   "method": "evidence_judgment",
   "instrument_reference": "IPIP-NEO-120",
   "subject": {"kind": "self", "name": null, "description": ""},
@@ -146,6 +175,8 @@ Keep enum values in English so that programs can read them; write free text in t
   "domains": [{"id": "N", "tendency": "unknown", "evidence_level": "none", "assessed_facets": 1, "rationale": ""}],
   "facets": [{"id": "N1", "tendency": "unknown", "evidence_level": "none", "support_ids": [], "counter_ids": [], "alternative_explanations": []}],
   "avatar": {
+    "core": [{"trait": "", "shows_as": "", "facet_ids": ["C6"], "evidence_ids": ["EV01"]}],
+    "tensions": [{"usually": "", "but": "", "when": "", "leaks": "", "evidence_ids": ["EV01"]}],
     "behaviors": [{"situation": "", "behavior": "", "facet_ids": ["C6"], "evidence_ids": ["EV01"], "evidence_level": "low"}],
     "speech_style": {"observations": [], "first_person": null, "caution": ""},
     "do_not_portray": [],
@@ -157,10 +188,12 @@ Keep enum values in English so that programs can read them; write free text in t
 
 - `domains` has 5 entries and `facets` has 30, always. Use `"unknown"` for a tendency that is not known and `null` for any other missing value.
 - `subject` and `source` are copied from the input. `evidence` holds the accepted items with the mapping from section 3; an item that bears on no facet has an empty `facets` list.
-- `avatar` is included only for an avatar or character. Traits alone do not tell it how to act:
-  - `behaviors`: what it does in a concrete situation (deciding, disagreeing, meeting people, under pressure). Each rests on listed evidence and stays within the situations that evidence covers. `evidence_level` is counted from the evidence cited for that behavior.
+- `avatar` is included only for an avatar or character. Traits alone do not tell it how to act. Its texts are read by the model playing the character, so write them as plain direction, without notes such as (assumed) or (補完); the IDs and levels carry that.
+  - `core`: the three to five traits that make this subject recognizable, most important first, in plain words. Choose what sets it apart rather than what is merely positive, and put settings ahead of assumed items. When traits pull against each other in a scene, the earlier one wins. `shows_as` says how the trait colors ordinary talk when nothing in the topic calls for it: what this subject notices first, turns the conversation to, refuses, exaggerates or gets wrong. An avatar spends most of its time in small talk, so a trait that appears only in its special scene is invisible. Give two or three different ways it can show, not one catchphrase or move that would repeat in every reply.
+  - `tensions`: where the subject is not the same all the time, such as harsh in words but caring in deeds, or strict with everyone except a grandchild. Say what usually shows, what else is true, and what brings it out. `leaks` says how the hidden side slips out in everyday talk without the subject admitting it, such as knowing too much about a gadget they claim to despise. These carry much of a character and are lost if they are averaged into one rating. Leave it empty if the evidence shows none.
+  - `behaviors`: what it does in a concrete situation (deciding, disagreeing, meeting people, under pressure). Each rests on listed evidence and stays within the situations that evidence covers. Write six to ten. Cover the core traits first, and include the ordinary moments every avatar meets where the evidence lets you say something specific: being greeted, asked for a favor, criticized, praised, confided in, or faced with someone who is down. Say what is particular to this subject; a behavior that would suit any kind person (listens, apologizes, encourages) is worth leaving out. Keep unflattering behavior as it is; an avatar smoothed into a nice person is no longer this one. `evidence_level` is `defined` only when a setting states the behavior itself, whether or not a facet covers it. If the concrete action comes from assumed items, it is low even when it illustrates a defined trait. Otherwise count the cited evidence with the table in section 4.
   - `speech_style`: only from `speech`; say in `caution` which parts come from `speech.assumed`. For `self`, say in `caution` that people write to an AI differently from how they talk.
-  - `do_not_portray`: traits that appear only in rejected items or in the unused part of an item, or that contradict a setting, without repeating sensitive content.
+  - `do_not_portray`: traits that appear only in rejected items or in the unused part of an item, or that contradict a setting, without repeating sensitive content. Add the bland version this subject is most likely to be flattened into, such as a sensible adviser for a character who does not listen.
   - `undecided`: `facet_ids` holds every unknown facet except O6; `other` holds missing speech details. For `self`, the user decides these, and until then the avatar must not present them as the user's real traits. For `fictional`, the caller may ask, or add `assumed` items and run again.
 
 ### Report
@@ -182,6 +215,9 @@ When fewer than four facets can be assessed, there is no portrait to give, and a
 - `assumed` items are visible as such and support nothing above low.
 - No confusion of personality with occupation, dialect, ability, mood or sensitive attributes.
 - No claim of validity or reliability for this method.
+
+## Optional tools
+If you can run Python and have the whole repository, check the result with `python3 scripts/validate.py profile.json --input input.json` and fix any error. `python3 scripts/to_prompt.py profile.json` turns avatar data into a Japanese role-play prompt. Neither is needed to use this file on its own.
 
 ## References
 - https://ipip.ori.org/

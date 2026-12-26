@@ -1,4 +1,4 @@
-# Methodology — v0.3.0
+# Methodology — v0.4.0
 
 ## Two distinct methods
 
@@ -23,6 +23,10 @@ The skill borrows the facet taxonomy, not the instrument's validity or normative
 For a fictional character there is no true personality to recover. `defined` means its creator said so, and `assumed` means the caller filled it in; neither is an observation. The validation proposed below applies only to real users.
 
 Evidence levels are heuristic, not calibrated probabilities. Low evidence restricts the strength of the conclusion. Missing data, job demands, AI prompting style and conversational topic frequency must not be treated as direct indicators of personality.
+
+## Avatar check (small, synthetic)
+
+Eight fictional characters were played by a small model from one-line briefs and from profiles, on ten everyday lines. Three models compared the replies without knowing which was which. Profiles without `core.shows_as`, `tensions.leaks` and the prompt from `scripts/to_prompt.py` lost to the bare brief (7 of 24 votes, 16 for the brief, 1 tie). With them, on ten new lines, they won (17 of 24, 6 for the brief, 1 tie). The judges are models from one vendor and the sample is small, so read this as a reason for the design, not as proof of quality.
 
 ## Proposed validation (not yet performed)
 
