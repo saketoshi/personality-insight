@@ -1,0 +1,158 @@
+{
+ "people": 8,
+ "results": {
+  "opus": {
+   "direction_agreement": 0.844,
+   "facets_compared": 122,
+   "interval_95_by_person": [
+    0.785,
+    0.905
+   ],
+   "baseline_other_people": 0.494,
+   "difference": 0.35,
+   "permutation_p": 2.48015873015873e-05,
+   "per_person": {
+    "P01": [
+     17,
+     17
+    ],
+    "P02": [
+     15,
+     19
+    ],
+    "P03": [
+     17,
+     19
+    ],
+    "P04": [
+     10,
+     14
+    ],
+    "P05": [
+     8,
+     10
+    ],
+    "P06": [
+     9,
+     10
+    ],
+    "P07": [
+     17,
+     20
+    ],
+    "P08": [
+     10,
+     13
+    ]
+   },
+   "coverage": 0.724,
+   "ratings": {
+    "higher": 108,
+    "lower": 53,
+    "mixed": 7,
+    "unknown": 64
+   },
+   "directional_where_self_report_is_middle": 0.242,
+   "by_evidence_level": {
+    "low": {
+     "rated": 51,
+     "self_report_directional": 33,
+     "same_direction": 29
+    },
+    "medium": {
+     "rated": 63,
+     "self_report_directional": 52,
+     "same_direction": 38
+    },
+    "high": {
+     "rated": 47,
+     "self_report_directional": 37,
+     "same_direction": 36
+    }
+   },
+   "domains_same_direction": [
+    15,
+    15
+   ]
+  },
+  "sonnet": {
+   "direction_agreement": 0.928,
+   "facets_compared": 83,
+   "interval_95_by_person": [
+    0.896,
+    0.959
+   ],
+   "baseline_other_people": 0.492,
+   "difference": 0.436,
+   "permutation_p": 2.48015873015873e-05,
+   "per_person": {
+    "P01": [
+     12,
+     12
+    ],
+    "P02": [
+     10,
+     11
+    ],
+    "P03": [
+     13,
+     14
+    ],
+    "P04": [
+     7,
+     8
+    ],
+    "P05": [
+     7,
+     8
+    ],
+    "P06": [
+     8,
+     8
+    ],
+    "P07": [
+     13,
+     14
+    ],
+    "P08": [
+     7,
+     8
+    ]
+   },
+   "coverage": 0.487,
+   "ratings": {
+    "higher": 79,
+    "lower": 31,
+    "mixed": 3,
+    "unknown": 119
+   },
+   "directional_where_self_report_is_middle": 0.245,
+   "by_evidence_level": {
+    "low": {
+     "rated": 57,
+     "self_report_directional": 39,
+     "same_direction": 35
+    },
+    "medium": {
+     "rated": 36,
+     "self_report_directional": 31,
+     "same_direction": 30
+    },
+    "high": {
+     "rated": 17,
+     "self_report_directional": 13,
+     "same_direction": 12
+    }
+   },
+   "domains_same_direction": [
+    8,
+    8
+   ]
+  },
+  "between_judges": {
+   "facets": 232,
+   "same_rating": 169,
+   "opposite": 0
+  }
+ }
+}

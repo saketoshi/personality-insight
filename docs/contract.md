@@ -21,7 +21,7 @@ Passing the schema and the validator means that the data is well formed and foll
 ## Rules for consumers
 1. `unknown` is missing information. Never replace it with a middle value or an average. A profile with many unknowns is normal.
 2. `mixed` is evidence in both directions, not a middle score.
-3. `evidence_level` says how much evidence was counted. It is not a probability and has not been calibrated. In a [synthetic pilot](../experiments/self-report-comparison/RESULTS.md), about half of one judge's ratings at level `low` belonged to people who placed themselves in the middle.
+3. `evidence_level` says how much evidence was counted. It is not a probability and has not been calibrated. In a [synthetic pilot](../experiments/self-report-comparison/RESULTS.md), half of one judge's ratings at level `low` belonged to people who placed themselves in the middle.
 4. `tendency` is ordered in words. It is not a questionnaire score or a percentile, and it has no fixed distance between steps.
 5. Keep where a trait came from. The kinds are not interchangeable:
 

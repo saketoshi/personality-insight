@@ -31,8 +31,14 @@ def share(tallies):
     return same / total if total else None
 
 
+def rounded(value):
+    return None if value is None else round(value, 3)
+
+
 def interval(tallies, rng, rounds=10000):
     values = sorted(v for v in (share(rng.choices(tallies, k=len(tallies))) for _ in range(rounds)) if v is not None)
+    if not values:
+        return None
     return [round(values[int(len(values) * q)], 3) for q in (0.025, 0.975)]
 
 
@@ -40,8 +46,11 @@ def permutation_p(profiles, reports, people, rng, rounds=10000):
     """Chance of agreement this high when self-reports are dealt out at random."""
     grid = {(a, b): tally(profiles[a], reports[b]) for a in people for b in people}
     observed = share([grid[p, p] for p in people])
+    if observed is None:
+        return None
     orders = list(permutations(people)) if len(people) <= 8 else [rng.sample(people, len(people)) for _ in range(rounds)]
-    hits = sum(share([grid[a, b] for a, b in zip(people, order)]) >= observed - 1e-12 for order in orders)
+    dealt = (share([grid[a, b] for a, b in zip(people, order)]) for order in orders)
+    hits = sum(value is not None and value >= observed - 1e-12 for value in dealt)
     return hits / len(orders) if len(people) <= 8 else (hits + 1) / (len(orders) + 1)
 
 
@@ -62,9 +71,9 @@ def analyse(raw, reports, domain_reports, people, rng):
                                "same_direction": sum(sides[p][f] == reports[p][f] for p, f in both)}
     domains = [tally({d["id"]: SIDE[d["tendency"]] for d in raw[p]["domains"]}, domain_reports[p]) for p in people]
     return {
-        "direction_agreement": round(share(own), 3), "facets_compared": sum(n for _, n in own),
-        "interval_95_by_person": interval(own, rng), "baseline_other_people": round(share(others), 3),
-        "difference": round(share(own) - share(others), 3),
+        "direction_agreement": rounded(share(own)), "facets_compared": sum(n for _, n in own),
+        "interval_95_by_person": interval(own, rng), "baseline_other_people": rounded(share(others)),
+        "difference": None if None in (share(own), share(others)) else rounded(share(own) - share(others)),
         "permutation_p": permutation_p(sides, reports, people, rng),
         "per_person": {p: list(t) for p, t in zip(people, own)},
         "coverage": round(sum(v is not None for v in values) / len(values), 3),

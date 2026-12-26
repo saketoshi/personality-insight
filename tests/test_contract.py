@@ -1,13 +1,16 @@
 """Contract tests. The schema tests need the jsonschema package and are skipped without it."""
 import copy
 import json
+import random
 import sys
 import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
+sys.path.insert(0, str(ROOT / "experiments" / "self-report-comparison"))
 
+from compare import analyse  # noqa: E402
 from to_prompt import build_prompt  # noqa: E402
 from validate import (CONTEXTS, FACETS, FICTION_ORIGINS, LEVELS, ORIGINS, SELF_ORIGINS,  # noqa: E402
                       TENDENCIES, validate_input, validate_profile)
@@ -109,6 +112,19 @@ class SchemaMatchesScriptTest(unittest.TestCase):
         self.assertEqual(facet["evidence_level"]["enum"], LEVELS)
 
 
+class ComparisonTest(unittest.TestCase):
+    def test_people_without_any_direction_are_still_reported(self):
+        profile = make_profile(make_input([("self_report", "work", "記録")]))
+        people = ["P01", "P02"]
+        sides = {p: {f: 0 for f in FACETS if f != "O6"} for p in people}
+        result = analyse({p: profile for p in people}, sides, {p: {d: 0 for d in "NEOAC"} for p in people},
+                         people, random.Random(1))
+        self.assertIsNone(result["direction_agreement"])
+        self.assertIsNone(result["permutation_p"])
+        self.assertEqual(result["coverage"], 0)
+        self.assertEqual(result["ratings"]["unknown"], 58)
+
+
 class FixtureTest(unittest.TestCase):
     PAIRS = sorted((ROOT / "examples").glob("*/profile.json"))
 
@@ -122,11 +138,11 @@ class FixtureTest(unittest.TestCase):
 
     @unittest.skipUnless(jsonschema, "needs jsonschema")
     def test_files_match_the_schemas(self):
-        data = ROOT / "experiments" / "self-report-comparison" / "data"
+        experiment = ROOT / "experiments" / "self-report-comparison"
         groups = [(INPUT_SCHEMA, [*ROOT.glob("examples/*/input.json"), *ROOT.glob("evals/*/files/input.json"),
-                                  *data.glob("people/*/input.json")]),
-                  (PROFILE_SCHEMA, [*self.PAIRS, *data.glob("opus/*/profile.json"), *data.glob("sonnet/*/profile.json")]),
-                  (REPORT_SCHEMA, [*data.glob("people/*/self_report.json")])]
+                                  *experiment.glob("data*/people/*/input.json")]),
+                  (PROFILE_SCHEMA, [*self.PAIRS, *experiment.glob("data*/*/*/profile.json")]),
+                  (REPORT_SCHEMA, [*experiment.glob("data*/people/*/self_report.json")])]
         for schema, paths in groups:
             jsonschema.Draft202012Validator.check_schema(schema)
             self.assertTrue(paths)

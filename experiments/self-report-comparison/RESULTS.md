@@ -29,7 +29,7 @@ The two judges gave the same rating (higher, lower, mixed or unknown) on 187 of 
 **Decision under the protocol:** agreement is above the baseline for both judges, so the procedure carries person-specific information here and is worth running with consenting people.
 
 ## Not planned, seen in the data
-- **Every one of the 34 direction errors was the same kind: the skill said higher, the self-report said lower.** No rating of lower was opposite to the self-report (57 of 57 with a direction agreed). A message shows that someone did a thing; it rarely shows how often they do not. Someone who once looks up a film can be rated high on artistic interest and still score low.
+- **Every one of the 34 direction errors was the same kind: the skill said higher, the self-report said lower.** No rating of lower was opposite to the self-report (57 of 57 with a direction agreed). A message shows that someone did a thing; it rarely shows how often they do not. Someone who once looks up a film can be rated high on artistic interest and still score low. **On new people this was weaker:** 18 of 25 errors went this way, see [RESULTS-2.md](RESULTS-2.md).
 - **A low evidence level often means a person in the middle.** With Opus, 28 of 56 ratings at level low belonged to people whose self-report is in the middle, against a share of 34% over all facets. A consumer should not turn a low-level rating into a strong trait.
 - The self-report is itself noisy: its three-way coding matched the drawn level on 75% of facets.
 
