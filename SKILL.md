@@ -3,7 +3,7 @@ name: personality-insight
 description: Judge a personality profile (five domains and 30 facets of IPIP-NEO-120) from evidence items supplied in a fixed input format, and output it as JSON, avatar settings or a report. Works for the user themselves and for fictional characters. Use for avatar or character personality (性格設定), self-reflection or Big Five analysis. Does not collect history or research characters; the calling AI prepares the input. Not a clinical assessment or standardized test.
 license: MIT
 metadata:
-  version: "0.4.0"
+  version: "0.4.1"
   language: en
 ---
 
@@ -141,11 +141,25 @@ Domains: N = Neuroticism (variation in emotional reactivity, not illness), E = E
 | 計算高い calculating | A2 low, C6 high | A1 |
 | 傲慢, 人を見下す arrogant | A5 low | A6, A4 |
 | 理屈っぽい, 論理的 argumentative, logical | O5 high | A4 (argumentative only) |
+| 皮肉屋, 毒舌, 口が悪い sarcastic, sharp-tongued | A4 low | A6, N2 |
+| 自信家, 天才肌 self-assured | C1 high, A5 low | E3 |
+| 熱血, 根性論 hot-blooded | C4 high, E4 high | E3, C5, C6 |
+| おっとり, 穏やか gentle, placid | E4 low, N2 low | A4 |
+| にこにこ, 物腰が柔らかい smiling, soft-mannered | nothing; it is a manner | E6 or E1 if nothing contradicts it |
+| 腹黒い, 言葉にトゲがある two-faced, barbed | A2 low | A4 |
+| 騒がしい, おしゃべり noisy, talkative | no facet | E3, E4 |
+| 好奇心旺盛 curious | O5 high, O4 high | |
+| 現実主義 realistic, practical | O1 low | C6 |
+| 几帳面 meticulous | C2 high | C6 |
 | 真面目 serious, diligent | C3 high | C5, C2 |
 | 怠け者 lazy | C5 low, E4 low | C4 |
 | マイペース, のんびり easygoing | E4 low | N1, A4 |
 | ツンデレ | nothing by itself; put it in `tensions` | A2, A6, E1 |
-| 無口 taciturn, 天然 airheaded, clumsy, funny | no facet | E3 (taciturn) |
+| 無口 taciturn, 天然 airheaded, ミステリアス mysterious, clumsy, funny | no facet | E3 (taciturn) |
+
+  For a word that is not listed, use its dictionary meaning: rate only the facet whose description says the same thing, and leave the rest as hints.
+
+  **Manner and condition.** How someone comes across (smiling, polite, mysterious) is not yet how they are. If the setting also says what is underneath, rate what is underneath and put the contrast in `avatar.tensions`. When a setting holds only under a condition ("timid, but strong when it counts"), rate the usual side at the strength its wording gives, list the conditional side as counterevidence, and carry it in `avatar.tensions`; do not average the two.
 
   **Traits outside the 30 facets** are not lost: how much someone talks, clumsiness, humor and the like go into `avatar.core`, `behaviors` or `speech_style` with an empty `facet_ids`. Do not stretch a facet to give them a home.
 

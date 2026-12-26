@@ -1,4 +1,4 @@
-# Methodology — v0.4.0
+# Methodology — v0.4.1
 
 ## Two distinct methods
 
@@ -27,6 +27,8 @@ Evidence levels are heuristic, not calibrated probabilities. Low evidence restri
 ## Avatar check (small, synthetic)
 
 Eight fictional characters were played by a small model from one-line briefs and from profiles, on ten everyday lines. Three models compared the replies without knowing which was which. Profiles without `core.shows_as`, `tensions.leaks` and the prompt from `scripts/to_prompt.py` lost to the bare brief (7 of 24 votes, 16 for the brief, 1 tie). With them, on ten new lines, they won (17 of 24, 6 for the brief, 1 tie). The judges are models from one vendor and the sample is small, so read this as a reason for the design, not as proof of quality.
+
+Six more characters then held a twelve-turn conversation (being told to drop the role, being asked what was said earlier, a sudden change of topic). With the v0.4.0 prompt they won 10 of 18 votes against the brief (7 lost, 1 tie) but scored lower for naturalness (3.17 against 3.72 of 5): stock lines, repeating the user's words, a question in every reply. The v0.4.1 prompt adds rules against these. On a new twelve-turn conversation, with the same profiles and with the same rules given to the brief, it won 14 of 18 (3 lost, 1 tie). Naturalness is still a little lower than for the brief (3.33 against 3.56), and one character denied remembering what the user had said. All characters are fictional, one small model played them, and the judges are models of the same family, so read this as a comparison between versions, not as a measure of quality for people.
 
 ## Proposed validation (not yet performed)
 
